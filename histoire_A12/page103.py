@@ -1,10 +1,12 @@
 from OUTILS.masque import masque
+import time
 def page103(gameState: dict) -> int:
     res: int = -2
-    print("Vous rester discret mais le combat semble inévitable si vous voulez les faire sortir de la grotte pour vous y installer avec les vôtres")
-    print("Vous attaquer les orcs qui peuplent le campement par surprise")
+    print("\nVous rester discret mais le combat semble inévitable si vous voulez les faire sortir de la grotte pour vous y installer avec les vôtres.")
+    time.sleep(2)
+    print("\nVous attaquer les orcs qui peuplent le campement par surprise.")
     gameState["force"] += 5
-    if combat(gameState, "les orcs")is True:
+    if combat(gameState, "les orcs") is True:
         res = 102
     else :
         res = -1
