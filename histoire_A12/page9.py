@@ -11,7 +11,7 @@ def page9(gameState: dict) -> int:     #extérieur
     
     gameState["inventaire"]["masque"] = {"durabilité": 200}
     gameState["inventaire"]["montre"] = {"qualité": 1}
-    gameState["inventaire"]["arme"] = {"id": "canif", "atk" : {"nom" : "coup de canif" , "dégat" : 5}, "atkspé" : {"nom" : "coup de pied retourné", "dégat" : 5} , "atkult" : {"nom" : "canif dans l'oeil" , "dégat" : 15 , "max" : 1 }}
+    gameState["inventaire"]["arme"] = {"id": "canif", "atk" : {"nom" : "coup bas" , "dégat" : 5}, "atkspé" : {"nom" : "lame cachée", "dégat" : 5} , "atkult" : {"nom" : "baiser d'acier" , "dégat" : 15 , "max" : 1 }}
     
     print("\nAppuyez sur Entrée pour continuer...")
     input()
