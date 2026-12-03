@@ -1,29 +1,46 @@
-def page22(gamestate: dict) -> int :
+from OUTILS.masque import masque
+import time
+def page22(gameState: dict) -> int :
     res: int = -2
     
-    print("Alors que vous êtes déjà bien enfoncé dans la forêt vous voyez au loin un immense arbre qui se détache de la cime")
-    choix : str = input("Vous pouvez alors: 1- vous rendre au pied de l'arbre      2- essayer de grimper l'abre      3- retourner sur vos pas à l'entrée de la forêt      4- continuer votre chemin")
+    print("\nAlors que vous êtes déjà bien enfoncé dans la forêt vous voyez au loin un immense arbre qui se détache de la cime.")
+    time.sleep(2)
+    print("\n1 - Vous rendre au pied de l'arbre      2 - Essayer de grimper l'abre      3 - Retourner sur vos pas à l'entrée de la forêt      4 - Continuer votre chemin")
+    choix : str = input("> ")
     if choix == "1":
         res = 23
-        print("Vous arrivez sous l'arbre et repérez une entrée dans son tronc dans laquelle vous vous engouffrez.")
-        print("Cette voie vous mène à un complexe réseau de grotte dans les racines de l'arbre")
+        print("\nVous arrivez sous l'arbre et repérez une entrée dans son tronc dans laquelle vous vous engouffrez.")
+        time.sleep(2)
+        print("\nCette voie vous mène à un complexe réseau de grotte dans les racines de l'arbre.")
+        time.sleep(2)
     elif choix == "2":
-        print("Vous commencez à vous agripper à l'abre...")
+        print("\nVous commencez à vous agripper à l'arbre...")
+        time.sleep(1)
         if gameState["inventaire"]["armure"]["id"] == "armure du combattant" :
-            print("Vous êtes beaucoup trop lourd avec votre armure de combat et une branche cède sous votre poids")
-            print("Vous tombez au sol et perdez 40 PV")
+            print("\nVous êtes beaucoup trop lourd avec votre armure de combat et une branche cède sous votre poids.")
+            time.sleep(2)
+            print("\nVous tombez au sol et perdez 40 PV")
+            time.sleep(1)
             res =23
         elif gameState["inventaire"]["armure"]["id"] == "armure éclaireur" :
-            print("Vous parvenez à atteindre le haut de l'arbre grâce à votre agilité et observez la vue")
-            print("De la haut vous distinguez l'entrée de la grotte de laquelle vous êtes partie, les montagnes au loin, et une rivière qui coule dans une vallée voisine, au coeur de la forêt vous voyez de la fumée")
-            print("Vous finissez par redescendre au pied de l'arbre")
+            print("\nVous parvenez à atteindre le haut de l'arbre grâce à votre agilité et observez la vue.")
+            time.sleep(2)
+            print("\nDe la haut vous distinguez l'entrée de la grotte de laquelle vous êtes partie,")
+            time.sleep(1)
+            print("\nLes montagnes au loin, et une rivière qui coule dans une vallée voisine, au coeur de la forêt vous voyez de la fumée.")
+            time.sleep(3)
+            print("\nVous finissez par redescendre au pied de l'arbre.")
+            time.sleep(1)
             res = 22
     elif choix == "3":
         res= 11
-        ("Vous retournez sur vos pas")
+        print("\nVous retournez sur vos pas.")
+        time.sleep(1)
     elif choix == "4":
-        print("Vous continuez votre chemin et tombez nez à nez avec un immense feu de forêt causé par un dragon qui vous survole")
+        print("\nVous continuez votre chemin et tombez nez à nez avec un immense feu de forêt causé par un dragon qui vous survole.")
+        time.sleep(2)
         res=27
     else:
         res =22
+    masque(gameState) 
     return res

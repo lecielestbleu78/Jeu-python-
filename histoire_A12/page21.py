@@ -1,22 +1,32 @@
-def page21(gamestate: dict) -> int :
+from OUTILS.masque import masque
+import time
+def page21(gameState: dict) -> int :
     res: int = -2
     
-    print("Vous vous approchez de cet objet bleu et constatez qu'il ne s'agit que d'un fruit, vous le prenez prudemment en main")
-    choix : str = input("Vous pouvez alors 1- Le manger maitenant      2- Le mettre dans votre sac      3- Le jeter")
+    print("\nVous vous approchez de cet objet bleu et constatez qu'il ne s'agit que d'un fruit, vous le prenez prudemment en main.")
+    time.sleep(2)
+    print("\nVous pouvez alors :")
+    print("\n1 - Le manger maitenant      2 - Le mettre dans votre sac      3 - Le jeter")
+    choix : str = input("> ")
     if choix =="1" :
-        Gamestate["vie"] -= 10
-        Gamestate["force"] += 5
-        print("Vous vous sentez malade mais avez un gros boost de confiance")
-        print("Vous continuez ensuite votre chemin dans la forêt")
+        gameState["poison"] : bool = True
+        gameState["force"] += 5
+        print("\nVous vous sentez malade mais avez un gros boost de confiance.")
+        time.sleep(1)
+        print("\nVous continuez ensuite votre chemin dans la forêt.")
+        time.sleep(1)
         res = 22
     elif choix == "2" :
-        Gamestate["inventaire"]["fruit"] = 1
-        print("Vous mettez le fruit dans votre sac")
-        print("Vous continuez ensuite votre chemin dans la forêt")
+        gameState["inventaire"]["fruit"] = 1
+        print("\nVous mettez le fruit dans votre sac.")
+        time.sleep(1)
+        print("\nVous continuez ensuite votre chemin dans la forêt.")
+        time.sleep(1)
         res =22
     else :
         res = 21
-        
+    
+    masque(gameState)
     
     return res
 

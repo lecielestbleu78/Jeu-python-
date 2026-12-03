@@ -1,11 +1,16 @@
-def page26(gamestate: dict) -> int :
+
+import time
+def page26(gameState: dict) -> int :
     res: int = -2
 
-    print("Cela fait maitenant plusieurs heures que vous parcrourez ces longs tunnels boueux dans le noir. Vous commencez à devenir fou")
-    print("Au loin vous entendez des échos parcourir les tunnels alors que vous tombez sur encore un autre embranchement")
-    choix : str = input("Vous pouvez  1- aller tout droit      2- aller à gauche      3- aller à droite")
+    print("\nCela fait maitenant plusieurs heures que vous parcrourez ces longs tunnels boueux dans le noir. Vous commencez à devenir fou.")
+    time.sleep(2)
+    print("\nAu loin vous entendez des échos parcourir les tunnels alors que vous tombez sur encore un autre embranchement.")
+    time.sleep(1)
+    print("\n1 - aller tout droit      2 - aller à gauche      3 - aller à droite")
+    choix : str = input("> ")
     if choix == "1":
-        res = 100
+        res = 150
     elif choix == "2" or "3":
         res =28
     else :
