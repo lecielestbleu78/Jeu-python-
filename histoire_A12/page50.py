@@ -1,10 +1,12 @@
 import time
 from ASCII.village import village
 from OUTILS.masque import masque
+from OUTILS.chargement import chargement
 def page50(gameState: dict) -> int:     #vallée 1
     res: int = -2
 
     print("\nVous êtes dans la vallée.")
+    time.sleep(1)
     print("\nC’est un trou de verdure où chante une rivière")
     time.sleep(1.5)
     print("\nAccrochant follement aux herbes des haillons")
@@ -13,15 +15,8 @@ def page50(gameState: dict) -> int:     #vallée 1
     time.sleep(1.5)
     print("\nLuit : c’est un petit val qui mousse de rayons.")
     time.sleep(1.5)
-    print("\nVous marchez.")
-    time.sleep(0.6)
-    for i in range(1,4):
-        print("\nVous marchez..")
-        time.sleep(0.7)
-        print("\nVous marchez...")
-        time.sleep(0.7)
-        print("\nVous marchez.")
-        time.sleep(0.7)
+    print("\n")
+    chargement("Vous marchez")
     
     village()
     print("\nSoudainement, vous tombez sur un village de gobelin.")
