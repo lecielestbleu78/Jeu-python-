@@ -1,15 +1,18 @@
 from OUTILS.masque import masque
+import time
 def page100(gameState: dict) -> int:
     res: int = -2
-    print("\nVous entrez dans la grotte et vous y enfoncez, une lueur au fond de celle ci vous attire mais en vous approchant vous tombez sur une épée rouillée à vos pieds")
-    print("Vous pouvez   1- Ramasser l'épée rouillée      2- Continuer votre chemin sans y prêter attention")
+    print("\nVous entrez dans la grotte et vous y enfoncez,")
+    time.sleep(1)
+    print("\nUne lueur au fond de celle ci vous attire mais en vous approchant vous tombez sur une épée rouillée à vos pieds.")
+    print("\n1 - Ramasser l'épée rouillée      2 - Continuer votre chemin sans y prêter attention.")
     choix : str = input(">")
-    if choix1 == "1" :
-        gameState["inventaire"]["arme"]= {"id" : "épée rouillée", "atk" : {"dégat" :10,  "nom" : "coup de pied"} ,
-                                                                    "atkspé" : {"dégat" : 1, "nom" : "boule de feu"},
-                                                                    "atkult" : {"dégat" : 20, "nom" : "doigt dans l'oeil", "max" : 1}}
+    if choix == "1" :
+        gameState["inventaire"]["arme"]= {"id" : "épée rouillée", "atk" : {"dégat" : 6,  "nom" : "fente éclair"} ,
+                                                                    "atkspé" : {"dégat" : 1, "nom" : "brise armure"},
+                                                                    "atkult" : {"dégat" : 20, "nom" : "danse des lames", "max" : 1}}
         res = 107
-    elif choix1 == "2":
+    elif choix == "2":
         res = 107
     else :
         res = 100
