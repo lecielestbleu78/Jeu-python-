@@ -1,11 +1,14 @@
-def page25(gamestate: dict) -> int :
+
+import time
+def page25(gameState: dict) -> int :
     res: int = -2
     
-    print("Le tunnel glisse toujours beaucoup mais vous arrivez au bout de celui-ci")
-    choix : str = input("Un nouvel embranchement s'offre à vous vous pouvez  1- aller tout droit      2- aller à gauche")
+    print("\nLe tunnel glisse toujours beaucoup mais vous arrivez au bout de celui-ci.")
+    print("\n1 - aller tout droit      2 - aller à gauche")
+    choix : str = input("> ")
     if choix == "1":
         res = 28
-    elif choix == "2" :
+    elif choix == "2":
         res = 26
     else :
         res = 25

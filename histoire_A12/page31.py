@@ -1,7 +1,7 @@
-def page31(gamestate: dict) -> int :
+def page31(gameState: dict) -> int :
     res: int = -2
     
-    print("Vous décidez de vous jeter dans le feu")
+    print("\nVous décidez de vous jeter dans le feu.")
         if gameState["inventaire"]["armure"]["id"]== "armure dargon":
             gameState["vie"]+=30
             gameState["force"]+=50
@@ -10,5 +10,5 @@ def page31(gamestate: dict) -> int :
             res = 30
         else:
             res =-1
-            print("Le feu vous brûle et vous mourez dans d'atroces souffrances")
+            print("\nLe feu vous brûle et vous mourez dans d'atroces souffrances.")
     return res
