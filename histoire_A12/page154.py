@@ -1,5 +1,6 @@
 import time
 from OUTILS.masque import masque
+from OUTILS.combat import combat
 def page154(gamestate: dict) -> int :
     res: int = -2
     
