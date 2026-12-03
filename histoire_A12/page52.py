@@ -1,6 +1,7 @@
 import time
 from ASCII.gobelin import ascii_gobelin
 from OUTILS.masque import masque
+from ASCII.tigre import ascii_tigre
 def page52(gameState: dict) -> int:     #vallée 2
     res: int = -2
     
@@ -23,7 +24,8 @@ def page52(gameState: dict) -> int:     #vallée 2
                 gameState["inventaire"]["os"] = "os de gobelin"
             res = 53
             print("\nVous continuer à marcher le long de la rivière.")
-            time.sleep(1)
+            
+            ascii_tigre()
             print("\nSubitement, un tigre du bengale se dresse devant vous :")
     
         elif choix == "2":
@@ -47,7 +49,7 @@ def page52(gameState: dict) -> int:     #vallée 2
               gameState["inventaire"]["os"] = "os de gobelin"
         res = 53
         print("\nVous continuer à marcher le long de la rivière.")
-        time.sleep(1)
+        ascii_tigre()
         print("\nSubitement, un tigre du bengale se dresse devant vous :")
     masque(gameState)
     return res
