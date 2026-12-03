@@ -5,9 +5,8 @@ def page154(gamestate: dict) -> int :
     
     print("\nUne puissante elfe apparait devant vous.")
     time.sleep(1)
-    print("\nVous devinez que c'est la gardienne du village")
+    print("\nVous devinez que c'est la gardienne du village.")
     time.sleep(1)
-    combat(gameState,"les elfes")
     if combat(gameState, "les elfes") is True:
         print("\nL'elfes n'a pas su vous battre, le village n'est donc plus protégé.")
         print("\n1 - Continuer votre chemin    2 - Aller le piller")

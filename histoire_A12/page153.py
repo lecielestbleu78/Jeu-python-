@@ -30,7 +30,7 @@ def page153(gamestate: dict) -> int :
         print("\nVous tombez la tête la première.")
         time.sleep(2)
     elif choix == "3":
-        print("\nVous décidez d'attaquer le village")
+        print("\nVous décidez d'attaquer le village.")
         time.sleep(1)
         res = 154
     else :
