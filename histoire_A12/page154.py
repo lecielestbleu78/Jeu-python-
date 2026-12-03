@@ -1,9 +1,10 @@
 import time
 from OUTILS.masque import masque
 from OUTILS.combat import combat
+from ASCII.elfe import ascii_elfe
 def page154(gamestate: dict) -> int :
     res: int = -2
-    
+    ascii_elfe()
     print("\nUne puissante elfe apparait devant vous.")
     time.sleep(1)
     print("\nVous devinez que c'est la gardienne du village.")
