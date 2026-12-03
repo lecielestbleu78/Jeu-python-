@@ -21,7 +21,7 @@ def page152(gamestate: dict) -> int :
         time.sleep(1)
         print("\n5 jours après, les femmes guerrières de la société matriarcale reviennent.")
         time.sleep(2)
-        print("\nSur l'une des lances, se tient fièrement la tête déchue du chef Albert")
+        print("\nSur l'une des lances, se tient fièrement la tête déchue du chef Albert.")
         time.sleep(2)
         print("\nVotre égoïsme à poussé la mort de tout votre peuple.")
         time.sleep(2)
