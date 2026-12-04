@@ -12,7 +12,11 @@ def page23(gameState: dict) -> int :
     if choix == "1" :
         res = 24
     elif choix =="2":
-        res = 28
+        print("\nLe chemin que vous avez choisi d'emprunter descend abruptement et est très glissant")
+        time.sleep(2)
+        if qte(45):
+            res = 23
+        else :res = 28
     else:
         res =23
     return res
