@@ -4,7 +4,12 @@ from OUTILS.chargement_intro import chargement_intro
 #TESTTT 
 def page1(gameState: dict) -> int:
     res: int = -2                     # page start
-
+    print("\nVous vivez dans la cité sous terraine dans laquelle vous êtes né.")
+    time.sleep(1)
+    print("\nPersonne ne sait ce qu'il se passe dehors si ce n'est que l'air y est irrespirable")
+    time.sleep(1)
+    print("\nDes rumeurs racontent que de la vie subsiste à la surface . . .")
+    time.sleep(1)
     print("\nLes autorités du refuge sous-terrain vous convoquent.")
     time.sleep(1)
     print("\nIl n'y a plus assez de place ni de ressources pour tout le monde sous terre.")
