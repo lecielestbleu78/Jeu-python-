@@ -1,4 +1,4 @@
-from OUTILS.masque import masque
+
 import time
 def page105(gameState: dict) -> int:
     res: int = -2
@@ -7,5 +7,4 @@ def page105(gameState: dict) -> int:
     time.sleep(1)
     print("\nVous arrivez là-bas en héro et sauvez votre peuple (pour l'instant...)")
     res=0
-    masque(gameState)
     return res
