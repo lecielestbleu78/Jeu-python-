@@ -1,11 +1,15 @@
 import time
 from OUTILS.masque import masque
 from OUTILS.combat import combat
+from ASCII.bouquetin import ascii_bouquetin
 def page12(gameState: dict) -> int:     #montagne1
     res: int = -2
 
     print("\nVous avez décidé de passer par la montagne.")
+    time.sleep(1)
     print("\nArrivé à une altitude conséquente, vous rencontrez un bouquetin.")
+    time.sleep(1)
+    ascii_bouquetin()
     print("\n1 - Redescendre   2 - Suivre le bouquetin   3 - Le tuer")
     
     choix: str = input("> ")
