@@ -10,7 +10,7 @@ def page29(gameState: dict) -> int :
         print("\nvous sortez le couteau de votre sac et vous confectionnez une armure en peau de dragon qui vous rend très fier et charismatique.")
         time.sleep(1)
         res = 30
-        gameState["inventaire"]["armure"]["id"]= "armure dragon"
+        gameState["inventaire"]["armure"] = {"id" : "armure dragon", "force" : 50, "agilité" : 30}
     elif choix == "2":
         res =30
     elif choix == "3":
