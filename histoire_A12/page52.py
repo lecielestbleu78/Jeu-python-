@@ -10,8 +10,8 @@ def page52(gameState: dict) -> int:     #vallée 2
         time.sleep(1)
         ascii_gobelin()
         time.sleep(2)
-        print("\nLes gobelins se montrent étonnamment chaleureux et vous proposent à boire.")
-        print("\nPendant la conversation, vous comprenez l'existance d'une caverne mystique.")
+        print("\nLes gobelins se montrent étonnemment chaleureux et vous proposent à boire.")
+        print("\nPendant la conversation, vous comprenez l'existence d'une caverne mystique.")
         time.sleep(1)
         print("\nAprès 1 heure, vous décidez de partir : ")
         print("\n1 - Continuer    2 - Revenir sur vos pas")
@@ -35,11 +35,13 @@ def page52(gameState: dict) -> int:     #vallée 2
     elif gameState["inventaire"]["armure"]["id"] == "armure du combattant":
         print("\nVotre tenue effraye les gobelins qui vous attaquent par surprise.")
         time.sleep(1)
-        print("\nLe combat était acharné et vous avez su combler votre position défaillante.")
-        time.sleep(1)
-        print("\nVous parvenez à éliminer tous les gobelins et vous brulez leur village.")
-        print("\nVous avez perdu 25 points de vie")
-        gameState["vie"] -= 25
+        if combat(gameState, "les gobelins"):
+            print("\nLe combat était acharné et vous avez su combler votre position défaillante.")
+            time.sleep(1)
+            print("\nVous parvenez à éliminer tous les gobelins et vous brulez leur village.")
+        else:
+            res = -1
+
         print("\nAppuyez sur Entrée pour continuer...")
         input()
         print("\nVous tombez sur un os de gobelin")
