@@ -1,5 +1,5 @@
 import time
-from ASCII.pikachu import pika
+from ASCII.pikachu import ascii_pikachu
 def page530(gameState: dict) -> int:     #chemin retour
     res: int = -2
 
@@ -13,7 +13,7 @@ def page530(gameState: dict) -> int:     #chemin retour
     print("\nVos points de vie ont légèrement diminués.")
     gameState["vie"] -= 10
     time.sleep(2)
-    pika()
+    ascii_pikachu()
     print("Un Pikachu sauvage vient vers vous pour vous donner à manger et vous faire un câlin.") 
     time.sleep(2)
     print("\n1 - Fuir    2 - Combattre")
