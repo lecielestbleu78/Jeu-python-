@@ -9,7 +9,7 @@ def page21(gameState: dict) -> int :
     print("\n1 - Le manger maitenant      2 - Le mettre dans votre sac      3 - Le jeter")
     choix : str = input("> ")
     if choix =="1" :
-        gameState["poison"] : bool = True
+        gameState["vie"] -= 10
         gameState["force"] += 5
         print("\nVous vous sentez malade mais avez un gros boost de confiance.")
         time.sleep(1)
@@ -30,4 +30,4 @@ def page21(gameState: dict) -> int :
     
     return res
 
-        
+         
