@@ -49,7 +49,7 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
                 time.sleep(2)
                 print("\nVous l'ouvrez et un monde magique se présente en face de vous.")
                 time.sleep(2)
-                res = 1
+                res = 0
             elif choix == "2":
                 print("\nLa statue lève les bras et dis soudain:")
                 time.sleep(1)
@@ -65,7 +65,7 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
                 time.sleep(2)
                 print("\nLa statue vous téléporte dans une magnifique forêt où l'air est respirable.")
                 time.sleep(2)
-                res = 1
+                res = 0
             
         else:
             print("\nLa statue commence à sourir.")
@@ -89,7 +89,7 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
             print("\nElle cachait une immense forêt préservée de l'enfer")
             time.sleep(2)
             print("\nVous décidez de rentrer à la cité pour ramner tous les habitants.")
-            res = 1
+            res = 0
         else:
             print("\nVous échouez, mais l'ordinateur vous donne une seconde chance.")
             time.sleep(1)
@@ -104,7 +104,7 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
                     time.sleep(2)
                     print("\nVous décidez de rentrer à la cité pour ramener tous les habitants.")
                     time.sleep(2)
-                    res = 1
+                    res = 0
             else:
                 print("\nLe jeu s'éteint.")
                 time.sleep(1)
