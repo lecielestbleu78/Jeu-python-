@@ -2,7 +2,7 @@ import time
 from OUTILS.text_prog import texte_asc1
 from OUTILS.qte import qte
 from OUTILS.masque import masque
-def page156(gamestate: dict) -> int :
+def page156(gameState: dict) -> int :
     res: int = -2
     time.sleep(1)
     print("\nVous continuez votre chemin en vous enfonçant encore plus dans la grotte.")
