@@ -1,7 +1,7 @@
 import time
 from ASCII.grotte import grotte
 from OUTILS.masque import masque
-def page150(gamestate: dict) -> int :
+def page150(gameState: dict) -> int :
     res: int = -2
     print(grotte)
     time.sleep(1)

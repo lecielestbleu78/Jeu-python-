@@ -1,6 +1,6 @@
 import time
 from OUTILS.masque import masque
-def page153(gamestate: dict) -> int :
+def page153(gameState: dict) -> int :
     res: int = -2
     
     print("\nVous devinez la présence d'un village.")

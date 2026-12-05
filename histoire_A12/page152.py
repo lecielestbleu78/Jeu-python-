@@ -1,6 +1,6 @@
 import time
 from OUTILS.masque import masque
-def page152(gamestate: dict) -> int :
+def page152(gameState: dict) -> int :
     res: int = -2
     print("\nLes elfes vous torturent pendant des jours et des jours...")
     time.sleep(2)

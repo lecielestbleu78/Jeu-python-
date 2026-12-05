@@ -1,5 +1,5 @@
 import time
-def page151(gamestate: dict) -> int :
+def page151(gameState: dict) -> int :
     res: int = -2
     print("\nAprès de longs jours de marche, vous parvenez à bon port.")
     time.sleep(1)
