@@ -1,7 +1,6 @@
 import time
 from OUTILS.text_prog import texte_asc1
 from OUTILS.qte import qte
-from OUTILS.masque import masque
 def page156(gameState: dict) -> int :
     res: int = -2
     time.sleep(1)
@@ -116,6 +115,5 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
                 res = -1
     else :
         res = 156
-    masque(gameState)
     return res
         

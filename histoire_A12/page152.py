@@ -1,5 +1,4 @@
 import time
-from OUTILS.masque import masque
 def page152(gameState: dict) -> int :
     res: int = -2
     print("\nLes elfes vous torturent pendant des jours et des jours...")
@@ -14,7 +13,7 @@ def page152(gameState: dict) -> int :
         time.sleep(2)
         res= -1
     elif choix == "2":
-        res = 1000
+        res = -1
         print("\nVous leur montrez sur une carte de la région l'emplacement de votre ville.")
         time.sleep(2)
         print("\nLa tribu s'organise à donner l'assault.")
@@ -27,5 +26,4 @@ def page152(gameState: dict) -> int :
         time.sleep(2)
     else :
         res = 152
-    masque(gameState)
     return res
