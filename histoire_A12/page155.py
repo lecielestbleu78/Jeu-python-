@@ -1,5 +1,4 @@
 import time
-from OUTILS.masque import masque
 def page155(gameState: dict) -> int :
     res: int = -2
     print("\nTrois batiments se dressent devant vous.")
@@ -28,6 +27,5 @@ def page155(gameState: dict) -> int :
         res = 156
     else :
         res = 155
-    masque(gameState)
     return res
         

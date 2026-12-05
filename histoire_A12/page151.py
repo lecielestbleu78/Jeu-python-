@@ -22,6 +22,7 @@ def page151(gameState: dict) -> int :
         time.sleep(1)
         print("\nAprès quelques semaines, vous apprenez que toute l'armée a été tuée dans un combat contre une tribu d'elfes.")
         time.sleep(2)
+        print("\nAu final, un autre aventurier est envoyé à votre place.")
         
     else :
         res = 151

@@ -1,5 +1,4 @@
 import time
-from OUTILS.masque import masque
 from OUTILS.combat import combat
 from ASCII.elfe import ascii_elfe
 def page154(gameState: dict) -> int :
@@ -22,6 +21,5 @@ def page154(gameState: dict) -> int :
             res = 154
     else:
         res = -1
-    masque(gameState)
     return res
         
