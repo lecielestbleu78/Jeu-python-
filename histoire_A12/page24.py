@@ -9,9 +9,11 @@ def page24(gameState: dict) -> int :
     choix : str = input("> ")
     if choix == "1" :
         print("\nLe chemin que vous avez choisi d'emprunter descend abruptement et est très glissant")
+        print("\nVous voyez une racine qui dépasse des parois du tunnel et vous y accrochez")
         time.sleep(2)
         if qte(45):
-            res = 24 
+            res = 24
+            print("\nVous avez réussi à vous hisser grâce à la racine qui dépassait et êtes revenu à là où vous étiez avant de glissé")
         else :res = 28
     elif choix == "2" :
         res =28
