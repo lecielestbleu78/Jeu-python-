@@ -6,7 +6,7 @@ def page21(gameState: dict) -> int :
     print("\nVous vous approchez de cet objet bleu et constatez qu'il ne s'agit que d'un fruit, vous le prenez prudemment en main.")
     time.sleep(2)
     print("\nVous pouvez alors :")
-    print("\n1 - Le manger maitenant      2 - Le mettre dans votre sac      3 - Le jeter")
+    print("\n1 - Le manger maintenant      2 - Le mettre dans votre sac      3 - Le jeter")
     choix : str = input("> ")
     if choix =="1" :
         gameState["vie"] -= 10
