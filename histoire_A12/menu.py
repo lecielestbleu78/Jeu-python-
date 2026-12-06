@@ -104,7 +104,25 @@ def menu() -> dict:
                                         
                                         {"nom" : "col du fémur",
                                          "dégat" : 4,
-                                         "affaiblissement" : 30}]}}}
+                                         "affaiblissement" : 30}]},
+        
+                        "les gobelins" : {"vie" : 150,
+                                          "attaque" :
+                                          [{"nom" : "attaque de gobelin numéro 1",
+                                            "dégat" : 10},
+                                           
+                                           {"nom" : "attaque de gobelin numéro 2",
+                                            "dégat" : 10},
+                                           
+                                           {"nom" : "attaque de gobelin numéro 3",
+                                            "dégat" : 10},
+                                           
+                                           {"nom" : "attaque de gobelin numéro 4",
+                                            "dégat" : 10},
+                                           
+                                           {"nom" : "attaque de gobelin numéro 5",
+                                            "dégat" : 10}]}}}
+                                            
     
     print(f"Bienvenue, {nom} ! Force : {gameState['force']}, Vie : {gameState['vie']}, Chance : {gameState['chance']}, Agilité : {gameState['agilité']}\n")
     return gameState

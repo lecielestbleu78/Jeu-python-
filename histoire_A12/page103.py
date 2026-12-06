@@ -1,5 +1,6 @@
-
+from OUTILS.masque import masque
 import time
+from OUTILS.combat import combat
 def page103(gameState: dict) -> int:
     res: int = -2
     print("\nVous rester discret mais le combat semble inévitable si vous voulez les faire sortir de la grotte pour vous y installer avec les vôtres.")
@@ -11,4 +12,5 @@ def page103(gameState: dict) -> int:
     else :
         res = -1
     gameState["force"] -= 5
+    masque(gameState)
     return res

@@ -14,7 +14,7 @@ def page1(gameState: dict) -> int:
     time.sleep(1)
     print("\nIl n'y a plus assez de place ni de ressources pour tout le monde sous terre.")
     time.sleep(2)
-    chargement_intro()
+    #chargement_intro()
     print("\nOn vous propose une mission : sortir affronter le monde extérieur afin de trouver une zone respirable.")
     print("\n1 - Accepter la mission   2 - Refuser la mission")
     
@@ -24,9 +24,16 @@ def page1(gameState: dict) -> int:
         res = 2  # Aller vers accepter la mission
     elif choix == "2":
         res = 3  # Aller vers refuser la mission
+    elif choix == "c5":
+        res = int(input("page de destination ?"))
+        armure : str = input("quelle armure ? 1- combattant\t2- éclaireur")
+        if armure == "2":
+            gameState["inventaire"]["armure"] = {"id": "armure éclaireur", "agilité": 1, "force": 6}
+        if armure == "1":
+            gameState["inventaire"]["armure"] = {"id": "armure du combattant", "agilité": 3, "force": 10}
+        gameState["inventaire"]["masque"] = {"durabilité": 200}
+        gameState["inventaire"]["arme"] = {"id": "canif", "atk" : {"nom" : "coup bas [affaiblissement : 3]" , "dégat" : 5, "affaiblissement" : 3}, "atkspé" : {"nom" : "lame cachée", "dégat" : 5} , "atkult" : {"nom" : "baiser d'acier [poison : 2]" , "dégat" : 10 , "max" : 1 , "poison" : 2}}
     else:
         print("Choix invalide.")
         res = 1  # On reste sur cette page[cite: 5]
-    res = int(input("cette commande est utilisée pour le débuggage et permet de se téléporter à n'importe quelle page si vous voulez continuer nomralement entrez 2 ou 3"))
-    
     return res

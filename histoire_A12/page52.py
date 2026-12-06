@@ -2,6 +2,7 @@ import time
 from ASCII.gobelin import ascii_gobelin
 from OUTILS.masque import masque
 from ASCII.tigre import ascii_tigre
+from OUTILS.combat import combat
 def page52(gameState: dict) -> int:     #vallée 2
     res: int = -2
     

@@ -2,6 +2,7 @@ import time
 from ASCII.village import village
 from OUTILS.masque import masque
 from OUTILS.chargement import chargement
+from OUTILS.combat import combat
 def page50(gameState: dict) -> int:     #vallée 1
     res: int = -2
 
@@ -29,11 +30,11 @@ def page50(gameState: dict) -> int:     #vallée 1
         res = 20
     elif choix == "2":
         print("\nVous attaquez sans pitié le village de gobelins.")
-        if gameState["inventaire"]["armure"]["id"] == "armure éclaireur":
+        if combat(gameState, "les gobelins") is False:
             print("Les gobelins étaient trop nombreux, vous mourrez.")
             time.sleep(1)
             res = -1
-        elif gameState["inventaire"]["armure"]["id"] == "armure du combattant":
+        elif combat(gameState, "les gobelins") is True:
             print("\nLe combat a été rude mais votre armure vous a permis de ganer la bataille.")
             time.sleep(1)
             res = 54
