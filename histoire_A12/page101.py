@@ -1,4 +1,5 @@
-
+from OUTILS.masque import masque
+from OUTILS.combat import combat
 import time
 def page101(gameState: dict) -> int:     
     res: int = -2
@@ -24,6 +25,6 @@ def page101(gameState: dict) -> int:
             print("ERREUR COMBAT")
     else:
         res = 101
-    
+    masque(gameState)
     return res
         
