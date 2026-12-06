@@ -22,6 +22,7 @@ def page21(gameState: dict) -> int :
         print("\nVous mettez le fruit dans votre sac.")
         time.sleep(1)
         print("\nVous continuez ensuite votre chemin dans la forêt.")
+        print(gameState["inventaire"])
         time.sleep(1)
         res =22
     else :
