@@ -12,10 +12,10 @@ def page21(gameState: dict) -> int :
         gameState["vie"] -= 10
         gameState["force"] += 5
         print("\nVous vous sentez malade mais avez un gros boost de confiance.")
+        print("\nVous gagnez 5 force mais perdez 10 vie")
         time.sleep(1)
         print("\nVous continuez ensuite votre chemin dans la forêt.")
         time.sleep(1)
-        print("Vous gagnez 5 force mais perdez 10 vie")
         res = 22
     elif choix == "2" :
         gameState["inventaire"]["fruit"] = 1
