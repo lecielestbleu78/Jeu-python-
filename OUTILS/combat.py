@@ -168,53 +168,54 @@ def combat(gameState: dict, monstre: str) -> bool:
         
         
         #résolution tour monstre
+        if gameState["monstres"][monstre]["vie"]>0:
         
-            #résolution affaiblissement infligé au joueur par le monstre
-        time.sleep(0.5)       
-            
-        print("\n"+ monstre, "vous attaque avec", atkmonstre)
-        
-        if esquive > 0.7 :
-            print("Vous esquivez avec succès l'attaque ennemie")
-            
-        elif esquive > 0:
-            if atkmonstredégat < 0:
-                if affaiblissementmonstre <= atkmonstredégat :
-                    print("Votre esquive a échouée, cela vous soigne de" , -(atkmonstredégat - affaiblissementmonstre), "points de vie")
-                    gameState["vie"] -= atkmonstredégat - affaiblissementmonstre
-                else :
-                    print("Le monstre était trop affaibli pour faire quoi que ce soit")
-            elif atkmonstredégat >0:
-                if affaiblissementmonstre <= atkmonstredégat :
-                    print("Votre esquive échoue, cela vous inflige", atkmonstredégat -affaiblissementmonstre, "dégats")
-                    gameState["vie"] -= atkmonstredégat- affaiblissementmonstre
-                else :
-                    print("Le monstre était trop affaibli pour faire quoi que ce soit")
+                #résolution affaiblissement infligé au joueur par le monstre
+            time.sleep(0.5)       
                 
-        elif esquive == 0:
-            if atkmonstredégat < 0:
-                if affaiblissementmonstre <= atkmonstredégat :
-                    print("Cela vous soigne de" , -(atkmonstredégat - affaiblissementmonstre), "points de vie")
-                    gameState["vie"] -= atkmonstredégat- affaiblissementmonstre
-                else :
-                    print("Le monstre était trop affaibli pour faire quoi que ce soit")
-            elif atkmonstredégat >0:
-                if affaiblissementmonstre <= atkmonstredégat :
-                    print("Cela vous inflige", atkmonstredégat - affaiblissementmonstre, "dégats")
-                    gameState["vie"] -= atkmonstredégat- affaiblissementmonstre
-                else:
-                    print("Le monstre était trop affaibli pour faire quoi que ce soit")
-            elif atkmonstredégat == 0:
-                print("L'attaque de l'adversaire ne  vous a fait aucun dégat")
-         
-        else :
-            print("ERREUR ATKMONSTREDEGAT")
+            print("\n"+ monstre, "vous attaque avec", atkmonstre)
             
-            
-            #résolution poison infligé au monstre par le joueur
-        if poisonmonstre !=0:
-            gameState["monstres"][monstre]["vie"] -= poisonmonstre
-            print("\nLe monstre est empoisonné et perd" , poisonmonstre,"points de vie")
+            if esquive > 0.7 :
+                print("Vous esquivez avec succès l'attaque ennemie")
+                
+            elif esquive > 0:
+                if atkmonstredégat < 0:
+                    if affaiblissementmonstre <= atkmonstredégat :
+                        print("Votre esquive a échouée, cela vous soigne de" , -(atkmonstredégat - affaiblissementmonstre), "points de vie")
+                        gameState["vie"] -= atkmonstredégat - affaiblissementmonstre
+                    else :
+                        print("Le monstre était trop affaibli pour faire quoi que ce soit")
+                elif atkmonstredégat >0:
+                    if affaiblissementmonstre <= atkmonstredégat :
+                        print("Votre esquive échoue, cela vous inflige", atkmonstredégat -affaiblissementmonstre, "dégats")
+                        gameState["vie"] -= atkmonstredégat- affaiblissementmonstre
+                    else :
+                        print("Le monstre était trop affaibli pour faire quoi que ce soit")
+                    
+            elif esquive == 0:
+                if atkmonstredégat < 0:
+                    if affaiblissementmonstre <= atkmonstredégat :
+                        print("Cela vous soigne de" , -(atkmonstredégat - affaiblissementmonstre), "points de vie")
+                        gameState["vie"] -= atkmonstredégat- affaiblissementmonstre
+                    else :
+                        print("Le monstre était trop affaibli pour faire quoi que ce soit")
+                elif atkmonstredégat >0:
+                    if affaiblissementmonstre <= atkmonstredégat :
+                        print("Cela vous inflige", atkmonstredégat - affaiblissementmonstre, "dégats")
+                        gameState["vie"] -= atkmonstredégat- affaiblissementmonstre
+                    else:
+                        print("Le monstre était trop affaibli pour faire quoi que ce soit")
+                elif atkmonstredégat == 0:
+                    print("L'attaque de l'adversaire ne  vous a fait aucun dégat")
+             
+            else :
+                print("ERREUR ATKMONSTREDEGAT")
+                
+                
+                #résolution poison infligé au monstre par le joueur
+            if poisonmonstre !=0:
+                gameState["monstres"][monstre]["vie"] -= poisonmonstre
+                print("\nLe monstre est empoisonné et perd" , poisonmonstre,"points de vie")
         
             
             
