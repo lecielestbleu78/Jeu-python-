@@ -121,7 +121,13 @@ def menu() -> dict:
                                             "dégat" : 10},
                                            
                                            {"nom" : "attaque de gobelin numéro 5",
-                                            "dégat" : 10}]}}}
+                                            "dégat" : 10}]}},
+        
+                        "le tigre" : { "vie" : 70,
+                                       "attaque" :
+                                       [{"nom" : "griffure de tigre" , "dégat" : 20},
+                                        
+                                        {"nom" : "morsure", "dégat" : 15}]}}
                                             
     
     print(f"Bienvenue, {nom} ! Force : {gameState['force']}, Vie : {gameState['vie']}, Chance : {gameState['chance']}, Agilité : {gameState['agilité']}\n")
