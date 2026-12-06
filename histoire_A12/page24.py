@@ -2,7 +2,7 @@ from OUTILS.qte import qte
 import time
 def page24(gameState: dict) -> int :
     res: int = -2
-    
+    print("\n\n\n\n\n\n\n\n")
     print("\nLe tunnel glisse beaucoup et est toujours plongé dans le noir.")
     print("\nVous parvenez finalement à un nouvel embranchement.")
     print("\n1 - aller à droite      2 - aller tout droit      3 - aller à gauche")

@@ -2,6 +2,7 @@ from OUTILS.qte import qte
 import time
 def page23(gameState: dict) -> int :
     res: int = -2
+    print("\n\n\n\n\n\n\n\n")
     print("\nVous vous retrouver dans ce réseau de tunnel plongé dans la pénombre.")
     print("\nEn mettant votre main devant vous vous comprenez que deux tunnels partent de là où vous vous trouvez.")
     print("\nVous pouvez : 1 - Prendre le tunnel qui continue tout droit      2 - Prendre le tunnel qui tourne à gauche")
