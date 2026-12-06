@@ -42,6 +42,7 @@ def combat(gameState: dict, monstre: str) -> bool:
         forcearmure = gameState["inventaire"]["armure"]["force"]
     else :
         forcearmure = 0
+    print(forcearmure ,"force armure")
         
     #agilité = agilité de l'armure + agilité du perso  
     if "armure" in gameState["inventaire"]:
@@ -58,7 +59,7 @@ def combat(gameState: dict, monstre: str) -> bool:
     
     
     
-    while (gameState["vie"] and gameState["monstres"][monstre]["vie"]) > 0 :
+    while gameState["vie"] > 0 and gameState["monstres"][monstre]["vie"] > 0 :
         
         #attaque des monstres et variables
         atkmonstre=gameState["monstres"][monstre]["attaque"][i%len(gameState["monstres"][monstre]["attaque"])]["nom"]
@@ -96,7 +97,7 @@ def combat(gameState: dict, monstre: str) -> bool:
             
         elif choix == "2":
             print("\nVous effectuez" , atk2,"\n\n> Cela inflige" , atk2dégat, "dégats à l'ennemi")
-            gameState["monstres"][monstre]["vie"] -= atk2dégat + forcearmure
+            gameState["monstres"][monstre]["vie"] -= (atk2dégat + forcearmure)
             
         elif choix == "3":
             if compteuratkult < maxatkult:
