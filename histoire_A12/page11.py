@@ -12,7 +12,7 @@ def page11(gameState: dict) -> int:     #chemin
        &&\/&\|&@&&            /  \    /\                                        
        &_--()&\|&~           /    \  /  \          ~~~~~~~~~~~~~~~              
           _|||_             /______\/____\         ~  LA VALLÉE  ~            
-      [1] LA FORÊT          [2] LES MONTAGNES       ~~~~~~~~~~~~~~~           
+      [1] LA FORÊT          [2] LES MONTAGNES      ~~~~~~~~~~~~~~~           
     (Sentier obscur)       (Chemin périlleux)       [3] (Plaines)             
             \                      |                      /
              \                     |                     /
