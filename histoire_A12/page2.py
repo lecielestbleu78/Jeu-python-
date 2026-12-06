@@ -12,7 +12,7 @@ def page2(gameState: dict) -> int:          #choix du stuff
     choix: str = input("> ")
 
     if choix == "1":
-        gameState["inventaire"]["armure"] = {"id": "armure éclaireur", "agilité": 7, "force": 6}
+        gameState["inventaire"]["armure"] = {"id": "armure éclaireur", "agilité": 1, "force": 6}
         res = 4
     elif choix == "2":
         gameState["inventaire"]["armure"] = {"id": "armure du combattant", "agilité": 3, "force": 10}
