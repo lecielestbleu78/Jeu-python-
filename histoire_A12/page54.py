@@ -7,7 +7,7 @@ def page54(gameState: dict) -> int:     #vallée 2
     time.sleep(1)
     print("\nCette carte montre l'emplacement d'une caverne qui semble sacrée pour le peuple gobelin.")
     gameState["inventaire"]["carte"] = "carte de la vallée"
-    print("\n1 - Continuer notre chemin   2 - Revenir sur nos pas")
+    print("\n1 - Continuer votre chemin   2 - Revenir sur vos pas")
     choix : str = input ("> ")
     if choix == "1":
         print("\nAprès une petite heure de marche, vous tombez sur l'entrée de la caverne.")
