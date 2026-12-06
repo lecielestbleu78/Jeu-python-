@@ -3,7 +3,7 @@ from ASCII.grotte import grotte
 from OUTILS.masque import masque
 def page150(gameState: dict) -> int :
     res: int = -2
-    print(grotte)
+    #print(grotte) A CHANGER !! 
     time.sleep(1)
     print("\nAprès avoir marché pendant longtemps, vous tombez sur une grotte.")
     time.sleep(1)
