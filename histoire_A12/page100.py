@@ -1,4 +1,4 @@
-
+from OUTILS.masque import masque
 import time
 def page100(gameState: dict) -> int:
     res: int = -2
@@ -9,12 +9,13 @@ def page100(gameState: dict) -> int:
     choix : str = input(">")
     if choix == "1" :
         gameState["inventaire"]["arme"]= {"id" : "épée rouillée", "atk" : {"dégat" : 6,  "nom" : "fente éclair"} ,
-                                                                    "atkspé" : {"dégat" : 1, "nom" : "brise armure"},
+                                                                    "atkspé" : {"dégat" : 1, "nom" : "brise armure", "affaiblissement" : 6},
                                                                     "atkult" : {"dégat" : 20, "nom" : "danse des lames", "max" : 1}}
         res = 107
     elif choix == "2":
         res = 107
     else :
         res = 100
+    masque(gameState)
     return res
         
