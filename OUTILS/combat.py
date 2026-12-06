@@ -238,7 +238,7 @@ def combat(gameState: dict, monstre: str) -> bool:
         print("Le combat est terminé. BRAVO vous avez vaincu votre adversaire")
     elif gameState["vie"] <= 0:
         res= False
-        print("Le combat est terminé. Vous avez perdu le combat est êtes mort")
+        print("Le combat est terminé. Vous avez perdu le combat")
     else :
         print("ERREUR COMBAT")
     time.sleep(2)
