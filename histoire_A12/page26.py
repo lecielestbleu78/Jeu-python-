@@ -4,9 +4,7 @@ def page26(gameState: dict) -> int :
     res: int = -2
 
     print("\nCela fait maitenant plusieurs heures que vous parcrourez ces longs tunnels boueux dans le noir. Vous commencez à devenir fou.")
-    time.sleep(2)
     print("\nAu loin vous entendez des échos parcourir les tunnels alors que vous tombez sur encore un autre embranchement.")
-    time.sleep(1)
     print("\n1 - aller tout droit      2 - aller à gauche      3 - aller à droite")
     choix : str = input("> ")
     if choix == "1":
