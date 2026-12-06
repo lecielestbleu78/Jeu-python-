@@ -1,4 +1,4 @@
-
+from OUTILS.qte import qte
 import time
 def page25(gameState: dict) -> int :
     res: int = -2
