@@ -1,5 +1,5 @@
 import time
-from OUTILS.text_prog import texte_asc1
+from OUTILS.text_prog import texte_asc
 from OUTILS.qte import qte
 def page156(gameState: dict) -> int :
     res: int = -2
