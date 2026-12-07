@@ -15,7 +15,7 @@ def menu() -> dict:
         "familier": {},
         "maladie": {},
         "secret" : 0,
-        "monstres" : {"les orcs" :{"vie" : 300,
+        "monstres" : {"les orcs" :{"vie" : 100,
                               "attaque" :
                                         [{"nom" : "coup de boule",
                                           "dégat" : 10,
@@ -30,7 +30,7 @@ def menu() -> dict:
                                          "dégat" : 5,
                                          "type" : "atk spé"}]},
                       
-                      "les elfes" : {"vie" : 400,
+                      "les elfes" : {"vie" : 100,
                               "attaque" :
                                         [{"nom" : "flèche en oreille d'orc",
                                           "dégat" : 10,
@@ -56,7 +56,7 @@ def menu() -> dict:
                                          "dégat" : 5,
                                          "type" : "atk"}]},
                       
-                      "le dragon" :{"vie" : 800,
+                      "le dragon" :{"vie" : 300,
                               "attaque" :
                                         [{"nom" : "coup de patte",
                                           "dégat" : 15,
@@ -106,7 +106,7 @@ def menu() -> dict:
                                          "dégat" : 4,
                                          "affaiblissement" : 30}]},
         
-                        "les gobelins" : {"vie" : 150,
+                        "les gobelins" : {"vie" : 100,
                                           "attaque" :
                                           [{"nom" : "attaque de gobelin numéro 1",
                                             "dégat" : 10},
