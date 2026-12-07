@@ -1,0 +1,36 @@
+import time
+from OUTILS.masque import masque
+def page59(gameState: dict) -> int:     #vallée 5
+    res: int = -2
+    print("\nQue voulez-vous faire:")
+    time.sleep(1)
+    print("\n1 - Repartir en arrière    2 - Fouiller le corps du tigre    3 - Continuer")
+
+    choix : str = input ("> ")
+    if choix == "1":
+        res = 60
+    elif choix == "2":
+        print("\nVous récupérez une dent et un fil pour faire un pendentif qui augmente votre force.")
+        gameState["inventaire"]["armure"] = "aura du tigre"
+        time.sleep(1)
+        print("\nVous remarquez que des loups vous observent en haut de la colline.")
+        time.sleep(1)
+        print("\n1 - Continuer    2 - Revenir sur vos pas")
+        choix : str = input ("> ")
+        if choix == "1":
+            print("\nVous continuez malgré la présence des loups.")
+            time.sleep(1)
+            print("\nSoudainement vous tombez sur une grotte mystérieuse.")
+            res = 100
+        elif choix == "2":
+            res = 60
+        else:
+            res = 59
+    elif choix == "3":
+        print("\nVous coninuez votre chemin lorsque vous tombez sur une grotte mystérieuse.")
+        time.sleep(2)
+        res = 100
+    else:
+        res = 59
+    masque(gameState)
+    return res

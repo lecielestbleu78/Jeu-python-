@@ -1,0 +1,17 @@
+import time
+from OUTILS.masque import masque
+def page10(gameState: dict) -> int:     #extérieur 2
+    res: int = -2
+
+    print("\nL'air de dehors est irrespirable.")
+    print("\nVous vous équipez du masque afin de ne pas manquer d'air.")
+    time.sleep(1)
+    print("\nVous prenez quelques minutes pour admirer le paysage autour de vous.")
+    print("\nL'atmosphère est pesante mais étrangement, elle ne vous effraye pas.")
+    
+    
+    print("\nAppuyez sur Entrée pour continuer...")
+    input()
+    res = 11
+    masque(gameState)
+    return res
