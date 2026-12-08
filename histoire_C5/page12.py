@@ -33,6 +33,19 @@ def page12(gameState: dict) -> int:     #montagne1
             print("\nVous obtenez 3 viandes de bouquetin")
             gameState["inventaire"]["manteau de fourrure"] = {"qualité": 1}
             gameState["inventaire"]["viande de bouquetin"] = {"quantité": 3}
+            print("\nVoulez-vous changer d'arme ?")
+            choix = "0"
+            while choix == "0":
+                choix : str = input("> ").lower()
+                if choix == "oui" or choix == "o":
+                    gameState["inventaire"]["arme"] = {"id": "massue", "atk" : {"nom" : "charge frontale [affaiblissement : 3]" , "dégat" : 5, "affaiblissement" : 3}, "atkspé" : {"nom" : "ancrage des cîmes", "dégat" : 8} , "atkult" : {"nom" : "martelage des pionniers" , "dégat" : 20 , "max" : 2 }}
+                    print("\nArme changée.")
+                elif choix == "non" or choix == "n":
+                    print("\nArme non changée.")
+                else:
+                    choix = "0"
+
+
             print("\nAppuyez sur Entrée pour continuer...")
             input()
             res = 14
