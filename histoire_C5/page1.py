@@ -13,7 +13,6 @@ def page1(gameState: dict) -> int:
     time.sleep(1)
     print("\nIl n'y a plus assez de place ni de ressources pour tout le monde sous terre.")
     time.sleep(2)
-    #chargement_intro()
     print("\nOn vous propose une mission : sortir affronter le monde extérieur afin de trouver une zone respirable.")
     print("\n1 - Accepter la mission   2 - Refuser la mission")
     
