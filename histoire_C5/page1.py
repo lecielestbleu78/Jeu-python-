@@ -1,6 +1,5 @@
 import time
 from OUTILS.combat import combat
-from OUTILS.chargement_intro import chargement_intro
 #TESTTT 
 def page1(gameState: dict) -> int:
     res: int = -2                     # page start
