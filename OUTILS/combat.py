@@ -23,7 +23,7 @@ import time
 def combat(gameState: dict, monstre: str) -> bool:
     
     #pose des variables
-    numéroattaque : int = 0
+    numéroattaque : int = None
     i: int=0
     compteuratkult:int=0
     print("\nVous venez d'entrer dans un combat contre" , monstre)
@@ -42,7 +42,7 @@ def combat(gameState: dict, monstre: str) -> bool:
         forcearmure = gameState["inventaire"]["armure"]["force"]
     else :
         forcearmure = 0
-    print(forcearmure ,"force armure")
+    
         
     #agilité = agilité de l'armure + agilité du perso  
     if "armure" in gameState["inventaire"]:
@@ -53,7 +53,7 @@ def combat(gameState: dict, monstre: str) -> bool:
     
     poisonjoueur : float= 0 #poison infligé au joueur par le monstre
     poisonmonstre: float=0 #poison infligé au monstre par le joueur
-    message :str = ("Que voulez-vous faire:   1 - "+atk1+"\t2 - "+atk2+"\t3 - "+atk3+"\t4- esquive")
+    message :str = ("Que voulez-vous faire:   1 - "+atk1+"\n2 - "+atk2+"\n3 - "+atk3+"\n4- esquive")
     
     
     
