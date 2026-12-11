@@ -1,5 +1,5 @@
 import time
-from ASCII.village import village
+from ASCII.village import ascii_village_gobelin
 from OUTILS.masque import masque
 from OUTILS.chargement import chargement
 from OUTILS.combat import combat
@@ -19,7 +19,7 @@ def page50(gameState: dict) -> int:     #vallée 1
     print("\n")
     chargement("Vous marchez")
     
-    village()
+    ascii_village_gobelin()
     print("\nSoudainement, vous tombez sur un village de gobelin.")
     time.sleep(2)
     print("\n1 - Passez par la forêt    2 - Le piller    3 - Aller parlementer")

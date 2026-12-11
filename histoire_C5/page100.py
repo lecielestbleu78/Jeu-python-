@@ -1,9 +1,10 @@
 from OUTILS.masque import masque
+from ASCII.grotte import ascii_grotte
 import time
 def page100(gameState: dict) -> int:
     res: int = -2
     print("\nVous entrez dans la grotte et vous y enfoncez,")
-    time.sleep(1)
+    ascii_grotte()
     print("\nUne lueur au fond de celle ci vous attire mais en vous approchant vous tombez sur une épée rouillée à vos pieds.")
     print("\n1 - Ramasser l'épée rouillée      2 - Continuer votre chemin sans y prêter attention.")
     choix : str = input(">")
