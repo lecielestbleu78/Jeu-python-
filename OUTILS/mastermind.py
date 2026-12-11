@@ -17,7 +17,6 @@ def mastermind(tentative):
         while chiffre in code :
             chiffre : int =random.randint(0,9)
         code.append(chiffre)
-        print(code)
     étapetentative:int=0
     
     
@@ -58,6 +57,10 @@ def mastermind(tentative):
             print("\n---------------------------------------------------------\nBRAVO! Vous avez craqué le code !")
         else :
             print("Vous n'avez pas réussi à trouver dans le nombre imparti de tentative")
+            res=False
+    return res
+
+
         
             
         
