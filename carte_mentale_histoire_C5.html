@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Carte Mentale & Post-its — Histoire C5</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #1a1c23;
+    color: #1f2937;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    user-select: none;
+  }
+  #toolbar {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 100;
+    background: rgba(30, 33, 42, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #f3f4f6;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    font-size: 13px;
+  }
+  #toolbar h1 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-right: 6px;
+  }
+  .btn {
+    background: #374151;
+    color: #fff;
+    border: none;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: #4b5563; }
+  .legend {
+    display: flex;
+    gap: 10px;
+    margin-left: 8px;
+    font-size: 11.5px;
+    flex-wrap: wrap;
+  }
+  .leg-item { display: flex; align-items: center; gap: 4px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  #viewport {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    position: relative;
+    background-image: radial-gradient(#2e323d 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+  #viewport:active { cursor: grabbing; }
+
+  #canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4400px;
+    height: 3100px;
+    transform-origin: 0 0;
+  }
+
+  svg#edges {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .postit {
+    position: absolute;
+    width: 215px;
+    padding: 11px 13px;
+    border-radius: 4px 4px 14px 4px;
+    box-shadow: 3px 6px 14px rgba(0,0,0,0.38);
+    cursor: move;
+    transition: box-shadow 0.15s, transform 0.1s;
+    border-top: 6px solid rgba(0,0,0,0.12);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .postit:hover {
+    box-shadow: 5px 12px 24px rgba(0,0,0,0.55);
+    z-index: 50 !important;
+  }
+  .postit .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    font-weight: 800;
+    font-size: 12.5px;
+    border-bottom: 1px dashed rgba(0,0,0,0.2);
+    padding-bottom: 3px;
+  }
+  .postit .badge {
+    background: rgba(0,0,0,0.14);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 11px;
+  }
+  .postit .desc {
+    color: #111827;
+    font-weight: 500;
+  }
+  .postit .choices {
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: rgba(0,0,0,0.75);
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 4px;
+  }
+
+  /* Couleurs par zone */
+  .c-intro    { background: #fef08a; } /* Jaune post-it : Intro / Cité */
+  .c-hub      { background: #fed7aa; } /* Orange : Carrefour */
+  .c-montagne { background: #bae6fd; } /* Bleu ciel : Montagne */
+  .c-foret    { background: #bbf7d0; } /* Vert menthe : Forêt & Dragon */
+  .c-vallee   { background: #e9d5ff; } /* Lavande : Vallée & Tigre */
+  .c-grotte1  { background: #a5f3fc; } /* Cyan : Grotte cascade (Orcs/Loup) */
+  .c-grotte2  { background: #fbcfe8; } /* Rose : Grotte Elfes & Statue */
+  .c-mort     { background: #fecaca; border-top-color: #dc2626; } /* Rouge : Game Over */
+  .c-victoire { background: #86efac; border-top-color: #16a34a; } /* Vert vif : Victoire */
+  .c-secret   { background: #fde047; border-top-color: #ca8a04; } /* Or : Boucle / Secret */
+
+  .edge-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    fill: #e5e7eb;
+    paint-order: stroke;
+    stroke: #1a1c23;
+    stroke-width: 3.5px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <h1>📌 Carte des Parcours — Histoire C5</h1>
+  <button class="btn" onclick="resetView()">Centrer / Reset</button>
+  <button class="btn" onclick="zoomBy(1.15)">Zoom +</button>
+  <button class="btn" onclick="zoomBy(0.85)">Zoom −</button>
+  <div class="legend">
+    <span class="leg-item"><i class="dot" style="background:#fef08a"></i>Cité/Intro</span>
+    <span class="leg-item"><i class="dot" style="background:#bae6fd"></i>Montagne</span>
+    <span class="leg-item"><i class="dot" style="background:#bbf7d0"></i>Forêt/Dragon</span>
+    <span class="leg-item"><i class="dot" style="background:#e9d5ff"></i>Vallée/Tigre</span>
+    <span class="leg-item"><i class="dot" style="background:#a5f3fc"></i>Grotte Orcs</span>
+    <span class="leg-item"><i class="dot" style="background:#fbcfe8"></i>Grotte Elfes</span>
+    <span class="leg-item"><i class="dot" style="background:#fecaca"></i>Mort (-1)</span>
+    <span class="leg-item"><i class="dot" style="background:#86efac"></i>Victoire (0)</span>
+  </div>
+</div>
+
+<div id="viewport">
+  <div id="canvas">
+    <svg id="edges" viewBox="0 0 4400 3100">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#9ca3af" />
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+        </marker>
+        <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80" />
+        </marker>
+      </defs>
+    </svg>
+  </div>
+</div>
+
+<script>
+const nodes = [
+  // INTRO & REFUS
+  { id: "1", title: "Page 1 — Départ", cat: "c-intro", x: 120, y: 1250, desc: "Convocation dans la cité souterraine : sortir chercher une zone respirable.", choices: "1: Accepter | 2: Refuser" },
+  { id: "3", title: "Page 3 — Refus", cat: "c-intro", x: 120, y: 1520, desc: "Tu restes sous terre. La surpopulation crée des tensions.", choices: "Entrée -> Page 6" },
+  { id: "6", title: "Page 6 — Panique", cat: "c-intro", x: 120, y: 1750, desc: "Les réserves d'air et de nourriture s'épuisent.", choices: "1 ou 2 -> Page 7" },
+  { id: "7", title: "Page 7 — Insurrection", cat: "c-intro", x: 120, y: 1980, desc: "Violence dans le refuge, toute ta famille périt.", choices: "Entrée -> Page 8" },
+  { id: "8", title: "Page 8 — Désespoir", cat: "c-mort", x: 120, y: 2210, desc: "Submergé par le remords, tu mets fin à tes jours.", choices: "FIN : Game Over (-1)" },
+
+  // SORTIE CITE
+  { id: "2", title: "Page 2 — Équipement", cat: "c-intro", x: 420, y: 1250, desc: "Choix de l'armure : Éclaireur (agile) ou Combattant (lourd).", choices: "1 ou 2 -> Page 4" },
+  { id: "4", title: "Page 4 — Ascenseur 1", cat: "c-intro", x: 700, y: 1250, desc: "Rencontre avec le trafiquant puis bug dans l'ascenseur.", choices: "Entrée -> Page 5" },
+  { id: "5", title: "Page 5 — Énigme Code", cat: "c-intro", x: 980, y: 1250, desc: "Question : quel langage n'est pas un langage de prog ? (Rép: HTML).", choices: "HTML -> P.9 | Autre -> Mort" },
+  { id: "9", title: "Page 9 — Extérieur 1", cat: "c-intro", x: 1260, y: 1250, desc: "Récupération du sac (masque, montre, canif) + combat contre le rat.", choices: "Victoire -> P.10 | Défaite -> Mort" },
+  { id: "10", title: "Page 10 — Extérieur 2", cat: "c-intro", x: 1540, y: 1250, desc: "Tu mets ton masque à gaz et observes le monde extérieur.", choices: "Entrée -> Page 11" },
+
+  // CARREFOUR CENTRAL
+  { id: "11", title: "Page 11 — Croisée", cat: "c-hub", x: 1830, y: 1250, desc: "Carte des terres inconnues : 3 grandes directions possibles.", choices: "1: Forêt | 2: Montagne | 3: Vallée" },
+
+  // BRANCHE MONTAGNE (HAUT)
+  { id: "12", title: "Page 12 — Montagne 1", cat: "c-montagne", x: 2180, y: 360, desc: "Rencontre avec un bouquetin en altitude.", choices: "1: Descendre | 2: Suivre | 3: Tuer" },
+  { id: "13", title: "Page 13 — Perdu", cat: "c-mort", x: 2520, y: 120, desc: "Armure lourde : tu perds le bouquetin et meurs de froid.", choices: "1 ou 2 -> Mort de froid (-1)" },
+  { id: "14", title: "Page 14 — Manteau", cat: "c-montagne", x: 2520, y: 360, desc: "Bouquetin vaincu : manteau de fourrure, viande et massue.", choices: "1: Sommet (P.15) | 2: Bas (P.16)" },
+  { id: "15", title: "Page 15 — Sommet", cat: "c-montagne", x: 2850, y: 360, desc: "Vue magnifique au sommet. Choix du chemin de descente.", choices: "1: Raccourci (Falaise) | 2: Retour (P.16)" },
+  { id: "16", title: "Page 16 — Pied Mont", cat: "c-hub", x: 2520, y: 600, desc: "Retour au pied de la montagne. Autres chemins disponibles.", choices: "1: Forêt (P.20) | 2: Vallée (P.50)" },
+
+  // GROTTE CASCADE (ORCS & LOUP)
+  { id: "100", title: "Page 100 — Grotte", cat: "c-grotte1", x: 3320, y: 420, desc: "Grotte mystique : une épée rouillée gît au sol devant une lueur.", choices: "1: Prendre épée | 2: Ignorer -> P.107" },
+  { id: "107", title: "Page 107 — Campement", cat: "c-grotte1", x: 3600, y: 420, desc: "Tu découvres un campement avec feu, tentes en os et peaux.", choices: "1: Approcher (P.101) | 2: Discret (P.103)" },
+  { id: "101", title: "Page 101 — Orcs Face", cat: "c-grotte1", x: 3880, y: 310, desc: "Les orcs te repèrent. Discussion impossible, combat frontal.", choices: "Gagné -> P.102 | Perdu -> Mort" },
+  { id: "103", title: "Page 103 — Embush", cat: "c-grotte1", x: 3880, y: 530, desc: "Attaque surprise (+5 force) contre les orcs du camp.", choices: "Gagné -> P.102 | Perdu -> Mort" },
+  { id: "102", title: "Page 102 — Loup Lune", cat: "c-grotte1", x: 4140, y: 420, desc: "Un bébé loup des lunes s'approche (prend os ou viande) et te suit.", choices: "Auto -> Page 108" },
+  { id: "108", title: "Page 108 — Sacre", cat: "c-victoire", x: 4140, y: 650, desc: "Retour triomphal avec ton loup : toute la cité migre dans la grotte.", choices: "VICTOIRE FINALE (0)" },
+
+  // BRANCHE FORET & DRAGON (MILIEU)
+  { id: "20", title: "Page 20 — Forêt Sombre", cat: "c-foret", x: 2180, y: 1120, desc: "Entrée dans la forêt. Une lueur bleue brille dans les feuillages.", choices: "1: Approcher (P.21) | 2: Continuer (P.22)" },
+  { id: "21", title: "Page 21 — Fruit Bleu", cat: "c-foret", x: 2450, y: 940, desc: "C'est un fruit étrange : le manger (+5 force, -10 vie) ou le garder.", choices: "1 ou 2 -> Page 22" },
+  { id: "22", title: "Page 22 — Arbre Géant", cat: "c-foret", x: 2450, y: 1220, desc: "Immense arbre : grimper (coffre Mastermind si éclaireur) ou entrer.", choices: "1/2: Racines (P.23) | 3: P.11 | 4: Dragon" },
+  { id: "23", title: "Page 23 — Tunnels 1", cat: "c-foret", x: 2740, y: 960, desc: "Réseau de tunnels sombres sous les racines. Bifurcation.", choices: "1: Tout droit (P.24) | 2: QTE / Glissade" },
+  { id: "24", title: "Page 24 — Tunnels 2", cat: "c-foret", x: 3000, y: 960, desc: "Tunnel glissant dans le noir, nouvel embranchement.", choices: "1: QTE | 2: Glisse (P.28) | 3: Gauche (P.25)" },
+  { id: "25", title: "Page 25 — Tunnels 3", cat: "c-foret", x: 3260, y: 960, desc: "Au bout du boyau boueux, deux issues possibles.", choices: "1: QTE / Glisse | 2: Gauche (P.26)" },
+  { id: "26", title: "Page 26 — Tunnels 4", cat: "c-foret", x: 3520, y: 960, desc: "Des échos résonnent au loin après des heures de marche.", choices: "1: Tout droit (P.150) | 2/3: QTE / Glisse" },
+  { id: "28", title: "Page 28 — Toboggan", cat: "c-foret", x: 3000, y: 760, desc: "Tu glisses le long d'une pente boueuse et reviens au départ.", choices: "Auto -> Page 23" },
+
+  // DRAGON
+  { id: "27", title: "Page 27 — Dragon !", cat: "c-foret", x: 2740, y: 1320, desc: "Incendie causé par un dragon qui te survole.", choices: "1: Fuir (P.11) | 2: Feu | 3: Combattre" },
+  { id: "29", title: "Page 29 — Carcasse", cat: "c-foret", x: 3020, y: 1320, desc: "Dragon vaincu ! Dépecer (armure dragon), instinct, feu ou manger.", choices: "1/2: P.30 | 3: P.31 | 4: Manger (+30 vie)" },
+  { id: "31", title: "Page 31 — Épreuve Feu", cat: "c-foret", x: 3280, y: 1460, desc: "Tu te jettes dans les flammes. Survie uniquement avec l'armure dragon.", choices: "Armure dragon -> P.30 | Sinon -> Mort" },
+  { id: "30", title: "Page 30 — Instinct", cat: "c-foret", x: 3280, y: 1220, desc: "L'instinct du dragon te guide vers une grotte cachée dans les herbes.", choices: "Auto -> Page 150" },
+
+  // GROTTE ELFES & STATUE (DROITE BAS)
+  { id: "150", title: "Page 150 — Grotte Elfe", cat: "c-grotte2", x: 3620, y: 1250, desc: "Grotte bucolique à l'air vivifiant.", choices: "1: Explorer (P.153) | 2: Rentrer (P.151)" },
+  { id: "151", title: "Page 151 — Armée Cité", cat: "c-grotte2", x: 3620, y: 1550, desc: "Le chef de la cité veut envoyer une armée dans la grotte.", choices: "1: Mener l'armée (P.152) | 2: Refuser" },
+  { id: "152", title: "Page 152 — Torture", cat: "c-mort", x: 3620, y: 1830, desc: "Capturé par les elfes noirs : se taire ou trahir sa cité.", choices: "1 ou 2 -> Mort / Cité détruite (-1)" },
+  { id: "153", title: "Page 153 — Village Elfe", cat: "c-grotte2", x: 3920, y: 1250, desc: "Tu découvres un village caché dans la grotte.", choices: "1: Parler | 2: Fuir (Ravin) | 3: Attaquer" },
+  { id: "154", title: "Page 154 — Gardienne", cat: "c-grotte2", x: 4180, y: 1250, desc: "Combat contre la puissante elfe gardienne du village.", choices: "1: Continuer (P.156) | 2: Piller (P.155)" },
+  { id: "155", title: "Page 155 — Pillage", cat: "c-grotte2", x: 4180, y: 1500, desc: "3 bâtiments : Forge (dagues), Bibliothèque (livre), Archerie (arc).", choices: "1, 2 ou 3 -> Page 156" },
+  { id: "156", title: "Page 156 — Statue & QTE", cat: "c-victoire", x: 4180, y: 1780, desc: "Porte imposante : énigme des 5 coffres (Rép: 4) ou QTE + Squelette.", choices: "Voeu 1/3 ou QTE -> VICTOIRE (0)" },
+  { id: "1000", title: "Page 1000 — Boucle", cat: "c-secret", x: 3920, y: 1550, desc: "Un autre aventurier est envoyé et te ressemble étrangement...", choices: "1: Recommencer (P.1) | 2: Quitter" },
+
+  // BRANCHE VALLEE & TIGRE (BAS)
+  { id: "49", title: "Page 49 — Chute Rivière", cat: "c-vallee", x: 2180, y: 1620, desc: "Chute depuis la montagne amortie par la rivière (-30 PV).", choices: "Entrée -> Page 50" },
+  { id: "50", title: "Page 50 — Vallée & Gobelins", cat: "c-vallee", x: 2180, y: 1950, desc: "Petit val verdoyant avec un village de gobelins.", choices: "1: Forêt | 2: Piller (P.54) | 3: Parler (P.52)" },
+  { id: "54", title: "Page 54 — Carte Gobeline", cat: "c-vallee", x: 2520, y: 1750, desc: "Village pillé : tu trouves une carte menant à la caverne sacrée.", choices: "1: Caverne (P.100) | 2: Retour (P.60)" },
+  { id: "52", title: "Page 52 — Village & Os", cat: "c-vallee", x: 2520, y: 2050, desc: "Accueil amical (éclaireur) ou combat (combattant). Os de gobelin + Tigre.", choices: "1: Tigre (P.53) | 2: Retour (P.60)" },
+  { id: "60", title: "Page 60 — Demi-tour", cat: "c-hub", x: 2520, y: 2350, desc: "Revenu sur tes pas depuis la vallée.", choices: "1: Forêt (P.20) | 2: Montagne (P.12)" },
+  { id: "53", title: "Page 53 — Face au Tigre", cat: "c-vallee", x: 2850, y: 2050, desc: "Un tigre du Bengale te barre la route.", choices: "1: Atk | 2: Caresser (x4!) | 3: Os | 4: Fuir" },
+  { id: "530", title: "Page 530 — Pikachu !", cat: "c-secret", x: 2850, y: 2380, desc: "Secret (4 caresses) : grotte lumineuse avec un Pikachu sauvage.", choices: "1: Fuir (Mort) | 2: Éclair (Mort)" },
+  { id: "55", title: "Page 55 — Duel Tigre", cat: "c-vallee", x: 3160, y: 1920, desc: "Combat direct à mort contre le tigre du Bengale.", choices: "Victoire -> P.100 | Défaite -> Mort" },
+  { id: "57", title: "Page 57 — Os Inefficace", cat: "c-vallee", x: 3160, y: 2180, desc: "L'os ne calme pas le tigre.", choices: "1: Fuir (Mort) | 2: Combattre (P.58)" },
+  { id: "58", title: "Page 58 — Tigre Malade", cat: "c-vallee", x: 3440, y: 2180, desc: "Le tigre s'effondre empoisonné par l'os (-15 ou -25 PV).", choices: "Auto -> Page 59" },
+  { id: "59", title: "Page 59 — Colline Loups", cat: "c-vallee", x: 3720, y: 2180, desc: "Pendentif dent de tigre (+force), loups au loin.", choices: "1/2b: Retour (P.60) | 2a/3: Grotte (P.100)" },
+
+  // NOEUDS TERMINAUX GLOBAUX
+  { id: "MORT", title: "GAME OVER (-1)", cat: "c-mort", x: 3320, y: 1750, desc: "Fin tragique de l'aventure (chute, froid, feu, combat perdu, poison...).", choices: "Toutes les issues fatales" },
+  { id: "VICTOIRE", title: "FIN HEUREUSE (0)", cat: "c-victoire", x: 4140, y: 960, desc: "Mission accomplie : une zone respirable est trouvée pour sauver la cité !", choices: "Pages 108 & 156" }
+];
+
+const edges = [
+  { from: "1", to: "2", label: "1: Accepter" },
+  { from: "1", to: "3", label: "2: Refuser" },
+  { from: "3", to: "6", label: "" },
+  { from: "6", to: "7", label: "" },
+  { from: "7", to: "8", label: "" },
+  { from: "2", to: "4", label: "" },
+  { from: "4", to: "5", label: "" },
+  { from: "5", to: "9", label: "2: HTML", color: "green" },
+  { from: "5", to: "MORT", label: "Mauvaise rép", color: "red" },
+  { from: "9", to: "10", label: "Rat vaincu" },
+  { from: "10", to: "11", label: "" },
+
+  // Carrefour
+  { from: "11", to: "12", label: "2: Montagne" },
+  { from: "11", to: "20", label: "1: Forêt" },
+  { from: "11", to: "50", label: "3: Vallée" },
+
+  // Montagne
+  { from: "12", to: "100", label: "2: Suivre (Éclaireur)", color: "green" },
+  { from: "12", to: "13", label: "2: Suivre (Lourd)", color: "red" },
+  { from: "12", to: "14", label: "3: Tuer bouquetin" },
+  { from: "12", to: "16", label: "1: Redescendre" },
+  { from: "12", to: "49", label: "Défaite bouquetin", color: "red" },
+  { from: "14", to: "15", label: "1: Sommet" },
+  { from: "14", to: "16", label: "2: Redescendre" },
+  { from: "15", to: "16", label: "2: Chemin sûr" },
+  { from: "15", to: "MORT", label: "1: Raccourci", color: "red" },
+  { from: "16", to: "20", label: "1: Forêt" },
+  { from: "16", to: "50", label: "2: Vallée" },
+
+  // Grotte 1
+  { from: "100", to: "107", label: "1 ou 2" },
+  { from: "107", to: "101", label: "1: Approcher" },
+  { from: "107", to: "103", label: "2: Discret" },
+  { from: "101", to: "102", label: "Orcs vaincus" },
+  { from: "103", to: "102", label: "Orcs vaincus" },
+  { from: "102", to: "108", label: "+ Loup" },
+  { from: "108", to: "VICTOIRE", label: "Cité sauvée", color: "green" },
+
+  // Forêt
+  { from: "20", to: "21", label: "1: Fruit bleu" },
+  { from: "20", to: "22", label: "2: Ignorer" },
+  { from: "21", to: "22", label: "" },
+  { from: "22", to: "23", label: "1 ou 2: Racines" },
+  { from: "22", to: "11", label: "3: Retour" },
+  { from: "22", to: "27", label: "4: Dragon" },
+  { from: "23", to: "24", label: "1: Droit" },
+  { from: "23", to: "28", label: "2: Glissade" },
+  { from: "24", to: "25", label: "3: Gauche" },
+  { from: "24", to: "28", label: "1/2: Glissade" },
+  { from: "25", to: "26", label: "2: Gauche" },
+  { from: "25", to: "28", label: "1: Glissade" },
+  { from: "26", to: "150", label: "1: Sortie", color: "green" },
+  { from: "26", to: "28", label: "2/3: Glissade" },
+  { from: "28", to: "23", label: "Boucle" },
+
+  // Dragon
+  { from: "27", to: "11", label: "1: Fuir" },
+  { from: "27", to: "29", label: "3: Dragon vaincu" },
+  { from: "27", to: "150", label: "2: Feu + Armure Dragon" },
+  { from: "29", to: "30", label: "1/2: Instinct" },
+  { from: "29", to: "31", label: "3: Feu" },
+  { from: "31", to: "30", label: "Armure Dragon" },
+  { from: "30", to: "150", label: "" },
+
+  // Grotte 2 (Elfes)
+  { from: "150", to: "153", label: "1: Explorer" },
+  { from: "150", to: "151", label: "2: Rentrer" },
+  { from: "151", to: "152", label: "1: Armée", color: "red" },
+  { from: "151", to: "1000", label: "2: Refuser" },
+  { from: "153", to: "1000", label: "1: Parler" },
+  { from: "153", to: "154", label: "3: Attaquer" },
+  { from: "154", to: "155", label: "2: Piller" },
+  { from: "154", to: "156", label: "1: Continuer" },
+  { from: "155", to: "156", label: "" },
+  { from: "156", to: "VICTOIRE", label: "Coffre 4 / QTE", color: "green" },
+  { from: "1000", to: "1", label: "1: Recommencer" },
+
+  // Vallée
+  { from: "49", to: "50", label: "" },
+  { from: "50", to: "20", label: "1: Forêt" },
+  { from: "50", to: "54", label: "2: Piller" },
+  { from: "50", to: "52", label: "3: Parler" },
+  { from: "54", to: "100", label: "1: Carte -> Grotte", color: "green" },
+  { from: "54", to: "60", label: "2: Retour" },
+  { from: "52", to: "53", label: "1: Rivière" },
+  { from: "52", to: "60", label: "2: Retour" },
+  { from: "60", to: "20", label: "1: Forêt" },
+  { from: "60", to: "12", label: "2: Montagne" },
+  { from: "53", to: "55", label: "1: Attaquer" },
+  { from: "53", to: "530", label: "2: Caresser x4" },
+  { from: "53", to: "57", label: "3: Donner os" },
+  { from: "530", to: "MORT", label: "Pikachu / Fuite", color: "red" },
+  { from: "55", to: "100", label: "Tigre vaincu", color: "green" },
+  { from: "57", to: "58", label: "2: Combattre" },
+  { from: "58", to: "59", label: "" },
+  { from: "59", to: "100", label: "Continuer", color: "green" },
+  { from: "59", to: "60", label: "Retour" }
+];
+
+const canvas = document.getElementById("canvas");
+const svg = document.getElementById("edges");
+const nodeEls = {};
+
+// Création des Post-its
+nodes.forEach((n, idx) => {
+  const el = document.createElement("div");
+  el.className = `postit ${n.cat}`;
+  el.style.left = n.x + "px";
+  el.style.top = n.y + "px";
+  const rot = ((idx % 5) - 2) * 0.6;
+  el.style.transform = `rotate(${rot}deg)`;
+  el.innerHTML = `
+    <div class="header">
+      <span>${n.title}</span>
+      <span class="badge">#${n.id}</span>
+    </div>
+    <div class="desc">${n.desc}</div>
+    <div class="choices">➔ ${n.choices}</div>
+  `;
+  canvas.appendChild(el);
+  nodeEls[n.id] = { el, data: n };
+
+  // Drag individuel d'un post-it
+  el.addEventListener("mousedown", (e) => {
+    e.stopPropagation();
+    let startX = e.clientX;
+    let startY = e.clientY;
+    let origX = parseFloat(el.style.left);
+    let origY = parseFloat(el.style.top);
+    el.style.zIndex = 60;
+
+    function onMove(ev) {
+      const dx = (ev.clientX - startX) / scale;
+      const dy = (ev.clientY - startY) / scale;
+      el.style.left = (origX + dx) + "px";
+      el.style.top = (origY + dy) + "px";
+      drawEdges();
+    }
+    function onUp() {
+      el.style.zIndex = 10;
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+    }
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+  });
+});
+
+function getCenter(id) {
+  const obj = nodeEls[id];
+  if (!obj) return { x: 0, y: 0 };
+  const el = obj.el;
+  const x = parseFloat(el.style.left) + el.offsetWidth / 2;
+  const y = parseFloat(el.style.top) + el.offsetHeight / 2;
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+
+function drawEdges() {
+  // Garder defs
+  const defs = svg.querySelector("defs").outerHTML;
+  let paths = "";
+
+  edges.forEach(edge => {
+    const a = getCenter(edge.from);
+    const b = getCenter(edge.to);
+    if (!a.w || !b.w) return;
+
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const dist = Math.hypot(dx, dy) || 1;
+
+    // Point d'arrêt au bord de la boîte cible
+    const padX = (b.w / 2) + 6;
+    const padY = (b.h / 2) + 6;
+    const ratio = Math.min(Math.abs(padX / (dx || 0.001)), Math.abs(padY / (dy || 0.001)), 0.9);
+    const tx = b.x - dx * ratio;
+    const ty = b.y - dy * ratio;
+
+    // Courbe de Bézier légère
+    const cx = (a.x + tx) / 2 - dy * 0.08;
+    const cy = (a.y + ty) / 2 + dx * 0.08;
+
+    let stroke = "#9ca3af";
+    let marker = "url(#arrow)";
+    if (edge.color === "red") { stroke = "#f87171"; marker = "url(#arrow-red)"; }
+    if (edge.color === "green") { stroke = "#4ade80"; marker = "url(#arrow-green)"; }
+
+    paths += `<path d="M ${a.x} ${a.y} Q ${cx} ${cy} ${tx} ${ty}" fill="none" stroke="${stroke}" stroke-width="2" marker-end="${marker}" opacity="0.85" />`;
+
+    if (edge.label) {
+      const lx = (a.x + 2 * cx + tx) / 4;
+      const ly = (a.y + 2 * cy + ty) / 4;
+      paths += `<text x="${lx}" y="${ly}" text-anchor="middle" class="edge-label">${edge.label}</text>`;
+    }
+  });
+
+  svg.innerHTML = defs + paths;
+}
+
+// Pan & Zoom du canvas global
+let scale = 0.42;
+let panX = 20;
+let panY = 20;
+const viewport = document.getElementById("viewport");
+
+function applyTransform() {
+  canvas.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+}
+
+function resetView() {
+  scale = 0.42;
+  panX = 20;
+  panY = 20;
+  applyTransform();
+}
+
+function zoomBy(factor) {
+  scale = Math.min(2, Math.max(0.2, scale * factor));
+  applyTransform();
+}
+
+viewport.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.1 : 0.9;
+  const rect = viewport.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+
+  const newScale = Math.min(2.2, Math.max(0.18, scale * factor));
+  panX = mx - (mx - panX) * (newScale / scale);
+  panY = my - (my - panY) * (newScale / scale);
+  scale = newScale;
+  applyTransform();
+}, { passive: false });
+
+viewport.addEventListener("mousedown", (e) => {
+  let startX = e.clientX - panX;
+  let startY = e.clientY - panY;
+  function onMove(ev) {
+    panX = ev.clientX - startX;
+    panY = ev.clientY - startY;
+    applyTransform();
+  }
+  function onUp() {
+    window.removeEventListener("mousemove", onMove);
+    window.removeEventListener("mouseup", onUp);
+  }
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("mouseup", onUp);
+});
+
+window.addEventListener("load", () => {
+  drawEdges();
+  applyTransform();
+});
+</script>
+</body>
+</html>
