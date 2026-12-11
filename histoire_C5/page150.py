@@ -1,12 +1,13 @@
 import time
-#from ASCII.grotte import grotte
+from ASCII.grotte_elf import ascii_grotte_foret
 from OUTILS.masque import masque
 def page150(gameState: dict) -> int :
     res: int = -2
-    #print(grotte) A CHANGER !! 
+     
     time.sleep(1)
     print("\nAprès avoir marché pendant longtemps, vous tombez sur une grotte.")
     time.sleep(1)
+    ascii_grotte_foret()
     print("\n1 - Aller l'explorer    2 - Rentrer à la cité pour faire part de votre découverte")
     choix : str = input("> ")
     if choix == "1":
