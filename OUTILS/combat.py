@@ -53,7 +53,7 @@ def combat(gameState: dict, monstre: str) -> bool:
     
     poisonjoueur : float= 0 #poison infligé au joueur par le monstre
     poisonmonstre: float=0 #poison infligé au monstre par le joueur
-    message :str = ("Que voulez-vous faire:   1 - "+atk1+"\n2 - "+atk2+"\n3 - "+atk3+"\n4- esquive")
+    message :str = ("Que voulez-vous faire:   \n1 - "+atk1+"\n2 - "+atk2+"\n3 - "+atk3+"\n4- esquive")
     
     
     
