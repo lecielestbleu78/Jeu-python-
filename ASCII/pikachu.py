@@ -1,88 +1,51 @@
 import math
-import os
-import shutil
-import sys
 import time
 
-TRANSPARENT = None
 
-# --- Palette Pikachu ---
-FUR_SHADOW = (176, 128, 22)
-FUR_BASE = (246, 208, 44)
-FUR_LIT = (255, 244, 125)
-FUR_SPEC = (255, 255, 215)
-
-TIP_SHADOW = (24, 24, 34)
-TIP_BASE = (46, 44, 58)
-TIP_LIT = (78, 76, 98)
-
-CHEEK_SHADOW = (165, 28, 28)
-CHEEK_BASE = (242, 56, 48)
-CHEEK_LIT = (255, 135, 105)
-
-EYE_DARK = (18, 18, 26)
-
-BOLT_SHADOW = (155, 112, 20)
-BOLT_BASE = (245, 198, 42)
-BOLT_LIT = (255, 246, 140)
-
-# --- Palette Attaque Éclair ---
-ELEC_CORE = (255, 255, 245)
-ELEC_YELLOW = (255, 232, 65)
-ELEC_GOLD = (255, 185, 35)
-ELEC_CYAN = (105, 225, 255)
-
-# --- Palette Humain ---
-SKIN_SHADOW = (168, 114, 86)
-SKIN_BASE = (224, 166, 132)
-SKIN_LIT = (248, 202, 172)
-
-HAIR_SHADOW = (34, 26, 24)
-HAIR_BASE = (66, 50, 44)
-HAIR_LIT = (108, 84, 72)
-
-SHIRT_SHADOW = (38, 66, 112)
-SHIRT_BASE = (68, 114, 182)
-SHIRT_LIT = (118, 166, 232)
-
-PANTS_SHADOW = (32, 38, 52)
-PANTS_BASE = (54, 64, 86)
-PANTS_LIT = (86, 102, 132)
-
-GROUND_DARK = (34, 38, 48)
-GROUND_LIT = (56, 64, 82)
-
-# Canvas logique : 76 x 56 pixels -> 76 colonnes x 28 lignes dans le terminal
-W, H = 76, 56
-
-
-def _shade_rgb(
+def shade_rgb(
     base: tuple[int, int, int],
     lit: tuple[int, int, int],
     shadow: tuple[int, int, int],
     factor: float,
 ) -> tuple[int, int, int]:
-    factor = max(-1.0, min(1.0, factor))
+    if factor < -1.0:
+        factor = -1.0
+    elif factor > 1.0:
+        factor = 1.0
+
+    src: tuple[int, int, int] = shadow
+    dst: tuple[int, int, int] = base
+    t: float = 1.0 + factor
     if factor >= 0.0:
-        src, dst, t = base, lit, factor
-    else:
-        src, dst, t = shadow, base, 1.0 + factor
-    return (
-        int(src[0] + (dst[0] - src[0]) * t),
-        int(src[1] + (dst[1] - src[1]) * t),
-        int(src[2] + (dst[2] - src[2]) * t),
-    )
+        src = base
+        dst = lit
+        t = factor
+
+    r: int = int(src[0] + (dst[0] - src[0]) * t)
+    g: int = int(src[1] + (dst[1] - src[1]) * t)
+    b: int = int(src[2] + (dst[2] - src[2]) * t)
+    res: tuple[int, int, int] = (r, g, b)
+    return res
 
 
-def _buf_to_lines(buf: list[list[tuple[int, int, int] | None]]) -> list[str]:
-    lines: list[str] = []
-    for y in range(0, H, 2):
+def obtenir_z(voxel: tuple[float, int, int, tuple[int, int, int]]) -> float:
+    res: float = voxel[0]
+    return res
+
+
+def buf_to_lines(
+    buf: list[list[tuple[int, int, int] | None]], width: int, height: int
+) -> list[str]:
+    res: list[str] = []
+    for y in range(0, height, 2):
         parts: list[str] = []
-        cur_fg = None
-        cur_bg = None
-        for x in range(W):
-            top = buf[y][x]
-            bot = buf[y + 1][x] if y + 1 < H else TRANSPARENT
+        cur_fg: tuple[int, int, int] | None = None
+        cur_bg: tuple[int, int, int] | None = None
+        for x in range(width):
+            top: tuple[int, int, int] | None = buf[y][x]
+            bot: tuple[int, int, int] | None = None
+            if y + 1 < height:
+                bot = buf[y + 1][x]
 
             if top is None and bot is None:
                 if cur_fg is not None or cur_bg is not None:
@@ -91,41 +54,270 @@ def _buf_to_lines(buf: list[list[tuple[int, int, int] | None]]) -> list[str]:
                     cur_bg = None
                 parts.append(" ")
             elif top is not None and bot is None:
-                fg, bg = top, None
-                if fg != cur_fg or bg != cur_bg:
-                    parts.append(f"\x1b[0m\x1b[38;2;{fg[0]};{fg[1]};{fg[2]}m")
-                    cur_fg, cur_bg = fg, None
+                if top != cur_fg or cur_bg is not None:
+                    parts.append(f"\x1b[0m\x1b[38;2;{top[0]};{top[1]};{top[2]}m")
+                    cur_fg = top
+                    cur_bg = None
                 parts.append("▀")
             elif top is None and bot is not None:
-                fg, bg = bot, None
-                if fg != cur_fg or bg != cur_bg:
-                    parts.append(f"\x1b[0m\x1b[38;2;{fg[0]};{fg[1]};{fg[2]}m")
-                    cur_fg, cur_bg = fg, None
+                if bot != cur_fg or cur_bg is not None:
+                    parts.append(f"\x1b[0m\x1b[38;2;{bot[0]};{bot[1]};{bot[2]}m")
+                    cur_fg = bot
+                    cur_bg = None
                 parts.append("▄")
-            else:
+            elif top is not None and bot is not None:
                 if top == bot:
-                    fg, bg = top, None
-                    if fg != cur_fg or bg != cur_bg:
-                        parts.append(f"\x1b[0m\x1b[38;2;{fg[0]};{fg[1]};{fg[2]}m")
-                        cur_fg, cur_bg = fg, None
+                    if top != cur_fg or cur_bg is not None:
+                        parts.append(f"\x1b[0m\x1b[38;2;{top[0]};{top[1]};{top[2]}m")
+                        cur_fg = top
+                        cur_bg = None
                     parts.append("█")
                 else:
-                    fg, bg = top, bot
-                    if fg != cur_fg or bg != cur_bg:
+                    if top != cur_fg or bot != cur_bg:
                         parts.append(
-                            f"\x1b[0m\x1b[38;2;{fg[0]};{fg[1]};{fg[2]}m"
-                            f"\x1b[48;2;{bg[0]};{bg[1]};{bg[2]}m"
+                            f"\x1b[0m\x1b[38;2;{top[0]};{top[1]};{top[2]}m"
+                            f"\x1b[48;2;{bot[0]};{bot[1]};{bot[2]}m"
                         )
-                        cur_fg, cur_bg = fg, bg
+                        cur_fg = top
+                        cur_bg = bot
                     parts.append("▀")
 
         if cur_fg is not None or cur_bg is not None:
             parts.append("\x1b[0m")
-        lines.append("".join(parts))
-    return lines
+        res.append("".join(parts))
+    return res
 
 
-def _draw_scene(
+def add_vox(
+    voxels: list[tuple[float, int, int, tuple[int, int, int]]],
+    width: int,
+    height: int,
+    lx: float,
+    ly: float,
+    lz: float,
+    ox: float,
+    oy: float,
+    x: float,
+    y: float,
+    z: float,
+    nx: float,
+    ny: float,
+    nz: float,
+    pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]],
+    scale: float,
+    spec: tuple[int, int, int] | None,
+) -> None:
+    ndotl: float = nx * lx + ny * ly + nz * lz
+    ao_raw: float = (y + 12.0) / 28.0
+    if ao_raw < 0.0:
+        ao_raw = 0.0
+    elif ao_raw > 1.0:
+        ao_raw = 1.0
+    ao: float = -0.14 * ao_raw
+    col: tuple[int, int, int] = shade_rgb(pal[1], pal[2], pal[0], ndotl * 0.92 + ao)
+    if spec is not None and ndotl > 0.82 and nz > 0.5:
+        col = spec
+
+    sx: int = int(round(ox + x * scale))
+    sy: int = int(round(oy + y * scale))
+    if 0 <= sx < width and 0 <= sy < height:
+        voxels.append((z, sx, sy, col))
+
+
+def add_box(
+    voxels: list[tuple[float, int, int, tuple[int, int, int]]],
+    width: int,
+    height: int,
+    lx: float,
+    ly: float,
+    lz: float,
+    ox: float,
+    oy: float,
+    x0: float,
+    y0: float,
+    z0: float,
+    w: float,
+    h: float,
+    d: float,
+    pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]],
+    scale: float,
+    step: float,
+    spec: tuple[int, int, int] | None,
+) -> None:
+    x1: float = x0 + w
+    y1: float = y0 + h
+    z1: float = z0 + d
+
+    nx_s: int = int(round(w / step))
+    if nx_s < 1:
+        nx_s = 1
+    ny_s: int = int(round(h / step))
+    if ny_s < 1:
+        ny_s = 1
+    nz_s: int = int(round(d / step))
+    if nz_s < 1:
+        nz_s = 1
+
+    xs: list[float] = []
+    for i in range(nx_s + 1):
+        xs.append(x0 + w * i / nx_s)
+
+    ys: list[float] = []
+    for j in range(ny_s + 1):
+        ys.append(y0 + h * j / ny_s)
+
+    zs: list[float] = []
+    for k in range(nz_s + 1):
+        zs.append(z0 + d * k / nz_s)
+
+    for x in xs:
+        for y in ys:
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, x, y, z1, 0.0, 0.0, 1.0, pal, scale, spec)
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, x, y, z0, 0.0, 0.0, -1.0, pal, scale, spec)
+    for z in zs:
+        for y in ys:
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, x1, y, z, 1.0, 0.0, 0.0, pal, scale, spec)
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, x0, y, z, -1.0, 0.0, 0.0, pal, scale, spec)
+    for x in xs:
+        for z in zs:
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, x, y0, z, 0.0, -1.0, 0.0, pal, scale, spec)
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, x, y1, z, 0.0, 1.0, 0.0, pal, scale, spec)
+
+
+def add_rotated_human_box(
+    voxels: list[tuple[float, int, int, tuple[int, int, int]]],
+    width: int,
+    height: int,
+    lx: float,
+    ly: float,
+    lz: float,
+    ox: float,
+    oy: float,
+    lx0: float,
+    ly0: float,
+    lz0: float,
+    w: float,
+    h: float,
+    d: float,
+    angle_rad: float,
+    pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]],
+    step: float,
+    spec: tuple[int, int, int] | None,
+) -> None:
+    ca: float = math.cos(angle_rad)
+    sa: float = math.sin(angle_rad)
+
+    x1: float = lx0 + w
+    y1: float = ly0 + h
+    z1: float = lz0 + d
+
+    nx_s: int = int(round(w / step))
+    if nx_s < 1:
+        nx_s = 1
+    ny_s: int = int(round(h / step))
+    if ny_s < 1:
+        ny_s = 1
+    nz_s: int = int(round(d / step))
+    if nz_s < 1:
+        nz_s = 1
+
+    xs: list[float] = []
+    for i in range(nx_s + 1):
+        xs.append(lx0 + w * i / nx_s)
+
+    ys: list[float] = []
+    for j in range(ny_s + 1):
+        ys.append(ly0 + h * j / ny_s)
+
+    zs: list[float] = []
+    for k in range(nz_s + 1):
+        zs.append(lz0 + d * k / nz_s)
+
+    for x in xs:
+        for y in ys:
+            rx_f: float = x * ca - y * sa
+            ry_f: float = x * sa + y * ca
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, rx_f, ry_f, z1, 0.0, 0.0, 1.0, pal, 1.0, spec)
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, rx_f, ry_f, lz0, 0.0, 0.0, -1.0, pal, 1.0, spec)
+    for z in zs:
+        for y in ys:
+            rx1: float = x1 * ca - y * sa
+            ry1: float = x1 * sa + y * ca
+            rx0: float = lx0 * ca - y * sa
+            ry0: float = lx0 * sa + y * ca
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, rx1, ry1, z, 1.0, 0.0, 0.0, pal, 1.0, spec)
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, rx0, ry0, z, -1.0, 0.0, 0.0, pal, 1.0, spec)
+    for x in xs:
+        for z in zs:
+            rx0_b: float = x * ca - ly0 * sa
+            ry0_b: float = x * sa + ly0 * ca
+            rx1_b: float = x * ca - y1 * sa
+            ry1_b: float = x * sa + y1 * ca
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, rx0_b, ry0_b, z, 0.0, -1.0, 0.0, pal, 1.0, spec)
+            add_vox(voxels, width, height, lx, ly, lz, ox, oy, rx1_b, ry1_b, z, 0.0, 1.0, 0.0, pal, 1.0, spec)
+
+
+def paint_bolt(
+    buf: list[list[tuple[int, int, int] | None]],
+    width: int,
+    height: int,
+    t: float,
+    elec_core: tuple[int, int, int],
+    elec_yellow: tuple[int, int, int],
+    elec_gold: tuple[int, int, int],
+    elec_cyan: tuple[int, int, int],
+    x_a: float,
+    y_a: float,
+    x_b: float,
+    y_b: float,
+    segs: int,
+    amp: float,
+    freq: float,
+    seed: float,
+    thickness: int,
+) -> None:
+    px_prev: float = x_a
+    py_prev: float = y_a
+    for s in range(1, segs + 1):
+        frac: float = s / segs
+        bx: float = x_a + (x_b - x_a) * frac
+        env: float = math.sin(frac * math.pi)
+        jitter: float = math.sin(frac * freq + t * 44.0 + seed) * amp * env
+        by: float = y_a + (y_b - y_a) * frac + jitter
+
+        dist_seg: float = math.hypot(bx - px_prev, by - py_prev) * 2.2
+        steps_line: int = int(dist_seg)
+        if steps_line < 1:
+            steps_line = 1
+
+        for k in range(steps_line + 1):
+            u_l: float = k / steps_line
+            cx_p: int = int(round(px_prev + (bx - px_prev) * u_l))
+            cy_p: int = int(round(py_prev + (by - py_prev) * u_l))
+            for dy_o in range(-thickness, thickness + 1):
+                for dx_o in range(-thickness, thickness + 1):
+                    dist2: int = dx_o * dx_o + dy_o * dy_o
+                    if dist2 <= thickness * thickness + 1:
+                        xx: int = cx_p + dx_o
+                        yy: int = cy_p + dy_o
+                        if 0 <= xx < width and 0 <= yy < height:
+                            if dist2 == 0:
+                                buf[yy][xx] = elec_core
+                            elif dist2 == 1:
+                                if (s + k + xx) % 2 == 0:
+                                    buf[yy][xx] = elec_yellow
+                                else:
+                                    buf[yy][xx] = elec_cyan
+                            else:
+                                if (xx + yy + s) % 3 != 0:
+                                    buf[yy][xx] = elec_gold
+                                else:
+                                    buf[yy][xx] = elec_cyan
+        px_prev = bx
+        py_prev = by
+
+
+def draw_scene(
     t: float,
     jump_t: float,
     arc_lift: float,
@@ -133,356 +325,345 @@ def _draw_scene(
     charge: float,
     bolt_reach: float,
 ) -> list[str]:
-    buf = [[TRANSPARENT for _ in range(W)] for _ in range(H)]
+    width: int = 76
+    height: int = 56
 
-    lx, ly, lz = -0.58, -0.58, 0.57
-    ln = math.sqrt(lx * lx + ly * ly + lz * lz)
-    lx, ly, lz = lx / ln, ly / ln, lz / ln
+    fur_shadow: tuple[int, int, int] = (176, 128, 22)
+    fur_base: tuple[int, int, int] = (246, 208, 44)
+    fur_lit: tuple[int, int, int] = (255, 244, 125)
+    fur_spec: tuple[int, int, int] = (255, 255, 215)
+
+    tip_shadow: tuple[int, int, int] = (24, 24, 34)
+    tip_base: tuple[int, int, int] = (46, 44, 58)
+    tip_lit: tuple[int, int, int] = (78, 76, 98)
+
+    cheek_shadow: tuple[int, int, int] = (165, 28, 28)
+    cheek_base: tuple[int, int, int] = (242, 56, 48)
+    cheek_lit: tuple[int, int, int] = (255, 135, 105)
+
+    eye_dark: tuple[int, int, int] = (18, 18, 26)
+
+    bolt_shadow: tuple[int, int, int] = (155, 112, 20)
+    bolt_base: tuple[int, int, int] = (245, 198, 42)
+    bolt_lit: tuple[int, int, int] = (255, 246, 140)
+
+    elec_core: tuple[int, int, int] = (255, 255, 245)
+    elec_yellow: tuple[int, int, int] = (255, 232, 65)
+    elec_gold: tuple[int, int, int] = (255, 185, 35)
+    elec_cyan: tuple[int, int, int] = (105, 225, 255)
+
+    skin_shadow: tuple[int, int, int] = (168, 114, 86)
+    skin_base: tuple[int, int, int] = (224, 166, 132)
+    skin_lit: tuple[int, int, int] = (248, 202, 172)
+
+    hair_shadow: tuple[int, int, int] = (34, 26, 24)
+    hair_base: tuple[int, int, int] = (66, 50, 44)
+    hair_lit: tuple[int, int, int] = (108, 84, 72)
+
+    shirt_shadow: tuple[int, int, int] = (38, 66, 112)
+    shirt_base: tuple[int, int, int] = (68, 114, 182)
+    shirt_lit: tuple[int, int, int] = (118, 166, 232)
+
+    pants_shadow: tuple[int, int, int] = (32, 38, 52)
+    pants_base: tuple[int, int, int] = (54, 64, 86)
+    pants_lit: tuple[int, int, int] = (86, 102, 132)
+
+    ground_dark: tuple[int, int, int] = (34, 38, 48)
+    ground_lit: tuple[int, int, int] = (56, 64, 82)
+
+    buf: list[list[tuple[int, int, int] | None]] = []
+    for _ in range(height):
+        row_buf: list[tuple[int, int, int] | None] = []
+        for _ in range(width):
+            row_buf.append(None)
+        buf.append(row_buf)
+
+    lx: float = -0.58
+    ly: float = -0.58
+    lz: float = 0.57
+    ln: float = math.sqrt(lx * lx + ly * ly + lz * lz)
+    lx = lx / ln
+    ly = ly / ln
+    lz = lz / ln
 
     voxels: list[tuple[float, int, int, tuple[int, int, int]]] = []
 
-    def add_vox(
-        ox: float,
-        oy: float,
-        x: float,
-        y: float,
-        z: float,
-        nx: float,
-        ny: float,
-        nz: float,
-        pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]],
-        scale: float = 1.0,
-        spec: tuple[int, int, int] | None = None,
-    ):
-        ndotl = nx * lx + ny * ly + nz * lz
-        ao = -0.14 * max(0.0, min(1.0, (y + 12.0) / 28.0))
-        col = _shade_rgb(pal[1], pal[2], pal[0], ndotl * 0.92 + ao)
-        if spec is not None and ndotl > 0.82 and nz > 0.5:
-            col = spec
+    ground_y: int = 43
+    for gx in range(8, width - 8):
+        if gx % 4 == 0:
+            buf[ground_y][gx] = ground_lit
+        else:
+            buf[ground_y][gx] = ground_dark
 
-        sx = int(round(ox + x * scale))
-        sy = int(round(oy + y * scale))
-        if 0 <= sx < W and 0 <= sy < H:
-            voxels.append((z, sx, sy, col))
+    hx: float = 24.0 - fall_t * 4.5
+    hy: float = 24.0 + fall_t * 10.5
+    fall_angle: float = fall_t * (math.pi * 0.45)
 
-    def add_box(
-        ox: float,
-        oy: float,
-        x0: float,
-        y0: float,
-        z0: float,
-        w: float,
-        h: float,
-        d: float,
-        pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]],
-        scale: float = 1.0,
-        step: float = 0.72,
-        spec: tuple[int, int, int] | None = None,
-    ):
-        x1, y1, z1 = x0 + w, y0 + h, z0 + d
-        nx_s = max(1, int(round(w / step)))
-        ny_s = max(1, int(round(h / step)))
-        nz_s = max(1, int(round(d / step)))
+    skin_pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]] = (
+        skin_shadow,
+        skin_base,
+        skin_lit,
+    )
+    hair_pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]] = (
+        hair_shadow,
+        hair_base,
+        hair_lit,
+    )
+    shirt_pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]] = (
+        shirt_shadow,
+        shirt_base,
+        shirt_lit,
+    )
+    pants_pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]] = (
+        pants_shadow,
+        pants_base,
+        pants_lit,
+    )
 
-        xs = [x0 + w * i / nx_s for i in range(nx_s + 1)]
-        ys = [y0 + h * j / ny_s for j in range(ny_s + 1)]
-        zs = [z0 + d * k / nz_s for k in range(nz_s + 1)]
+    add_rotated_human_box(voxels, width, height, lx, ly, lz, hx, hy, -3.5, -11.5, -3.5, 7.0, 7.5, 7.0, fall_angle, skin_pal, 0.72, skin_lit)
+    add_rotated_human_box(voxels, width, height, lx, ly, lz, hx, hy, -3.8, -13.2, -3.8, 7.6, 2.8, 7.6, fall_angle, hair_pal, 0.72, hair_lit)
+    add_rotated_human_box(voxels, width, height, lx, ly, lz, hx, hy, -3.8, -11.0, -3.8, 2.0, 6.5, 7.6, fall_angle, hair_pal, 0.72, None)
+    add_rotated_human_box(voxels, width, height, lx, ly, lz, hx, hy, -4.2, -3.8, -4.2, 8.4, 11.5, 8.4, fall_angle, shirt_pal, 0.75, shirt_lit)
 
-        for x in xs:
-            for y in ys:
-                add_vox(ox, oy, x, y, z1, 0.0, 0.0, 1.0, pal, scale, spec)
-                add_vox(ox, oy, x, y, z0, 0.0, 0.0, -1.0, pal, scale, spec)
-        for z in zs:
-            for y in ys:
-                add_vox(ox, oy, x1, y, z, 1.0, 0.0, 0.0, pal, scale, spec)
-                add_vox(ox, oy, x0, y, z, -1.0, 0.0, 0.0, pal, scale, spec)
-        for x in xs:
-            for z in zs:
-                add_vox(ox, oy, x, y0, z, 0.0, -1.0, 0.0, pal, scale, spec)
-                add_vox(ox, oy, x, y1, z, 0.0, 1.0, 0.0, pal, scale, spec)
+    arm_lift: float = -2.2 - fall_t * 2.4
+    add_rotated_human_box(voxels, width, height, lx, ly, lz, hx, hy, -1.5, -6.5 + arm_lift, 3.2, 2.8, 6.5, 2.8, fall_angle, skin_pal, 0.7, None)
+    add_rotated_human_box(voxels, width, height, lx, ly, lz, hx, hy, -1.5, -6.5 + arm_lift, -6.0, 2.8, 6.5, 2.8, fall_angle, skin_pal, 0.7, None)
+    add_rotated_human_box(voxels, width, height, lx, ly, lz, hx, hy, -3.6, 7.3, -3.6, 3.4, 11.0, 7.2, fall_angle, pants_pal, 0.75, None)
 
-    def add_rotated_human_box(
-        ox: float,
-        oy: float,
-        lx0: float,
-        ly0: float,
-        lz0: float,
-        w: float,
-        h: float,
-        d: float,
-        angle_rad: float,
-        pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]],
-        step: float = 0.72,
-        spec: tuple[int, int, int] | None = None,
-    ):
-        ca = math.cos(angle_rad)
-        sa = math.sin(angle_rad)
+    start_px: float = 55.0 + math.sin(t * 22.0) * (0.7 * (charge + bolt_reach))
+    target_px: float = 34.0 - fall_t * 4.5
+    px: float = start_px * (1.0 - jump_t) + target_px * jump_t
+    py: float = 25.5
+    if jump_t > 0.0:
+        py = (18.0 * (1.0 - jump_t) + (16.5 + fall_t * 10.5) * jump_t) + arc_lift
+    p_scale: float = 0.95
+    if jump_t > 0.0:
+        p_scale = 0.72 + jump_t * 0.24
 
-        def rot_pt(px_l: float, py_l: float) -> tuple[float, float]:
-            return px_l * ca - py_l * sa, px_l * sa + py_l * ca
+    fur_pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]] = (
+        fur_shadow,
+        fur_base,
+        fur_lit,
+    )
+    tip_pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]] = (
+        tip_shadow,
+        tip_base,
+        tip_lit,
+    )
+    cheek_pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]] = (
+        cheek_shadow,
+        cheek_base,
+        cheek_lit,
+    )
+    bolt_pal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]] = (
+        bolt_shadow,
+        bolt_base,
+        bolt_lit,
+    )
 
-        x1, y1, z1 = lx0 + w, ly0 + h, lz0 + d
-        nx_s = max(1, int(round(w / step)))
-        ny_s = max(1, int(round(h / step)))
-        nz_s = max(1, int(round(d / step)))
+    add_box(voxels, width, height, lx, ly, lz, px, py, -4.5, -8.5, -4.0, 9.0, 8.0, 8.0, fur_pal, p_scale, 0.7, fur_spec)
+    cheek_active: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]] = cheek_pal
+    if (charge + bolt_reach) > 0.4:
+        cheek_active = (cheek_base, cheek_lit, elec_yellow)
+    add_box(voxels, width, height, lx, ly, lz, px, py, -4.8, -4.5, 2.8, 1.8, 2.0, 2.0, cheek_active, p_scale, 0.65, elec_core)
+    add_box(voxels, width, height, lx, ly, lz, px, py, -4.8, -4.5, -4.8, 1.8, 2.0, 2.0, cheek_active, p_scale, 0.65, elec_core)
 
-        xs = [lx0 + w * i / nx_s for i in range(nx_s + 1)]
-        ys = [ly0 + h * j / ny_s for j in range(ny_s + 1)]
-        zs = [lz0 + d * k / nz_s for k in range(nz_s + 1)]
+    eyes_z: tuple[float, float] = (-1.8, 1.8)
+    for ez in eyes_z:
+        sx_e: int = int(round(px - 4.7 * p_scale))
+        sy_e: int = int(round(py + (-5.2 + ez * 0.15) * p_scale))
+        if 0 <= sx_e < width and 0 <= sy_e < height:
+            voxels.append((6.0, sx_e, sy_e, eye_dark))
 
-        for x in xs:
-            for y in ys:
-                rx, ry = rot_pt(x, y)
-                add_vox(ox, oy, rx, ry, z1, 0.0, 0.0, 1.0, pal, 1.0, spec)
-                add_vox(ox, oy, rx, ry, lz0, 0.0, 0.0, -1.0, pal, 1.0, spec)
-        for z in zs:
-            for y in ys:
-                rx1, ry1 = rot_pt(x1, y)
-                rx0, ry0 = rot_pt(lx0, y)
-                add_vox(ox, oy, rx1, ry1, z, 1.0, 0.0, 0.0, pal, 1.0, spec)
-                add_vox(ox, oy, rx0, ry0, z, -1.0, 0.0, 0.0, pal, 1.0, spec)
-        for x in xs:
-            for z in zs:
-                rx0, ry0 = rot_pt(x, ly0)
-                rx1, ry1 = rot_pt(x, y1)
-                add_vox(ox, oy, rx0, ry0, z, 0.0, -1.0, 0.0, pal, 1.0, spec)
-                add_vox(ox, oy, rx1, ry1, z, 0.0, 1.0, 0.0, pal, 1.0, spec)
-
-    def paint_bolt(
-        x_a: float,
-        y_a: float,
-        x_b: float,
-        y_b: float,
-        segs: int,
-        amp: float,
-        freq: float,
-        seed: float,
-        thickness: int,
-    ):
-        px_prev, py_prev = x_a, y_a
-        for s in range(1, segs + 1):
-            frac = s / segs
-            bx = x_a + (x_b - x_a) * frac
-            env = math.sin(frac * math.pi)
-            jitter = math.sin(frac * freq + t * 44.0 + seed) * amp * env
-            by = y_a + (y_b - y_a) * frac + jitter
-
-            steps_line = max(1, int(math.hypot(bx - px_prev, by - py_prev) * 2.2))
-            for k in range(steps_line + 1):
-                u_l = k / steps_line
-                cx_p = int(round(px_prev + (bx - px_prev) * u_l))
-                cy_p = int(round(py_prev + (by - py_prev) * u_l))
-                for dy_o in range(-thickness, thickness + 1):
-                    for dx_o in range(-thickness, thickness + 1):
-                        dist2 = dx_o * dx_o + dy_o * dy_o
-                        if dist2 > thickness * thickness + 1:
-                            continue
-                        xx = cx_p + dx_o
-                        yy = cy_p + dy_o
-                        if 0 <= xx < W and 0 <= yy < H:
-                            if dist2 == 0:
-                                buf[yy][xx] = ELEC_CORE
-                            elif dist2 == 1:
-                                buf[yy][xx] = ELEC_YELLOW if (s + k + xx) % 2 == 0 else ELEC_CYAN
-                            else:
-                                buf[yy][xx] = ELEC_GOLD if (xx + yy + s) % 3 != 0 else ELEC_CYAN
-            px_prev, py_prev = bx, by
-
-    ground_y = 43
-    for gx in range(8, W - 8):
-        buf[ground_y][gx] = GROUND_LIT if gx % 4 == 0 else GROUND_DARK
-
-    # 1. HUMAIN
-    hx = 24.0 - fall_t * 4.5
-    hy = 24.0 + fall_t * 10.5
-    fall_angle = fall_t * (math.pi * 0.45)
-
-    skin_pal = (SKIN_SHADOW, SKIN_BASE, SKIN_LIT)
-    hair_pal = (HAIR_SHADOW, HAIR_BASE, HAIR_LIT)
-    shirt_pal = (SHIRT_SHADOW, SHIRT_BASE, SHIRT_LIT)
-    pants_pal = (PANTS_SHADOW, PANTS_BASE, PANTS_LIT)
-
-    add_rotated_human_box(hx, hy, -3.5, -11.5, -3.5, 7.0, 7.5, 7.0, fall_angle, skin_pal, step=0.72, spec=SKIN_LIT)
-    add_rotated_human_box(hx, hy, -3.8, -13.2, -3.8, 7.6, 2.8, 7.6, fall_angle, hair_pal, step=0.72, spec=HAIR_LIT)
-    add_rotated_human_box(hx, hy, -3.8, -11.0, -3.8, 2.0, 6.5, 7.6, fall_angle, hair_pal, step=0.72)
-    add_rotated_human_box(hx, hy, -4.2, -3.8, -4.2, 8.4, 11.5, 8.4, fall_angle, shirt_pal, step=0.75, spec=SHIRT_LIT)
-
-    arm_lift = -2.2 - fall_t * 2.4
-    add_rotated_human_box(hx, hy, -1.5, -6.5 + arm_lift, 3.2, 2.8, 6.5, 2.8, fall_angle, skin_pal, step=0.7)
-    add_rotated_human_box(hx, hy, -1.5, -6.5 + arm_lift, -6.0, 2.8, 6.5, 2.8, fall_angle, skin_pal, step=0.7)
-    add_rotated_human_box(hx, hy, -3.6, 7.3, -3.6, 3.4, 11.0, 7.2, fall_angle, pants_pal, step=0.75)
-
-    # 2. PIKACHU
-    start_px = 55.0 + math.sin(t * 22.0) * (0.7 * (charge + bolt_reach))
-    target_px = 34.0 - fall_t * 4.5
-    px = start_px * (1.0 - jump_t) + target_px * jump_t
-    py = (18.0 * (1.0 - jump_t) + (16.5 + fall_t * 10.5) * jump_t) + arc_lift if jump_t > 0.0 else 25.5
-    p_scale = 0.72 + jump_t * 0.24 if jump_t > 0.0 else 0.95
-
-    fur_pal = (FUR_SHADOW, FUR_BASE, FUR_LIT)
-    tip_pal = (TIP_SHADOW, TIP_BASE, TIP_LIT)
-    cheek_pal = (CHEEK_SHADOW, CHEEK_BASE, CHEEK_LIT)
-    bolt_pal = (BOLT_SHADOW, BOLT_BASE, BOLT_LIT)
-
-    add_box(px, py, -4.5, -8.5, -4.0, 9.0, 8.0, 8.0, fur_pal, scale=p_scale, step=0.7, spec=FUR_SPEC)
-    cheek_active = (CHEEK_BASE, CHEEK_LIT, ELEC_YELLOW) if (charge + bolt_reach) > 0.4 else cheek_pal
-    add_box(px, py, -4.8, -4.5, 2.8, 1.8, 2.0, 2.0, cheek_active, scale=p_scale, step=0.65, spec=ELEC_CORE)
-    add_box(px, py, -4.8, -4.5, -4.8, 1.8, 2.0, 2.0, cheek_active, scale=p_scale, step=0.65, spec=ELEC_CORE)
-
-    for ez in (-1.8, 1.8):
-        sx = int(round(px - 4.7 * p_scale))
-        sy = int(round(py + (-5.2 + ez * 0.15) * p_scale))
-        if 0 <= sx < W and 0 <= sy < H:
-            voxels.append((6.0, sx, sy, EYE_DARK))
-
-    ear_wave = math.sin(t * 12.0) * 0.85
-    for side, z_off in ((-1.0, -2.2), (1.0, 2.2)):
+    ear_wave: float = math.sin(t * 12.0) * 0.85
+    sides: tuple[tuple[float, float], tuple[float, float]] = ((-1.0, -2.2), (1.0, 2.2))
+    for s_pair in sides:
+        side: float = s_pair[0]
+        z_off: float = s_pair[1]
         for seg in range(6):
-            lx_e = 1.0 + seg * 0.55
-            ly_e = -8.5 - seg * 1.15 + side * ear_wave * 0.25
-            lz_e = z_off + side * seg * 0.35
-            pal = tip_pal if seg >= 4 else fur_pal
-            add_box(px, py, lx_e - 0.9, ly_e - 0.8, lz_e - 0.9, 1.8, 1.6, 1.8, pal, scale=p_scale, step=0.68)
+            lx_e: float = 1.0 + seg * 0.55
+            ly_e: float = -8.5 - seg * 1.15 + side * ear_wave * 0.25
+            lz_e: float = z_off + side * seg * 0.35
+            epal: tuple[tuple[int, int, int], tuple[int, int, int], tuple[int, int, int]] = fur_pal
+            if seg >= 4:
+                epal = tip_pal
+            add_box(voxels, width, height, lx, ly, lz, px, py, lx_e - 0.9, ly_e - 0.8, lz_e - 0.9, 1.8, 1.6, 1.8, epal, p_scale, 0.68, None)
 
-    add_box(px, py, -4.0, -0.8, -3.6, 8.0, 7.2, 7.2, fur_pal, scale=p_scale, step=0.72, spec=FUR_SPEC)
-    add_box(px, py, -8.0, 0.2, 2.4, 4.2, 2.0, 2.0, fur_pal, scale=p_scale, step=0.68, spec=FUR_SPEC)
-    add_box(px, py, -8.0, 0.2, -4.4, 4.2, 2.0, 2.0, fur_pal, scale=p_scale, step=0.68, spec=FUR_SPEC)
-    add_box(px, py, -4.2, 5.8, -3.2, 3.6, 2.2, 2.4, fur_pal, scale=p_scale, step=0.72)
-    add_box(px, py, -4.2, 5.8, 0.8, 3.6, 2.2, 2.4, fur_pal, scale=p_scale, step=0.72)
+    add_box(voxels, width, height, lx, ly, lz, px, py, -4.0, -0.8, -3.6, 8.0, 7.2, 7.2, fur_pal, p_scale, 0.72, fur_spec)
+    add_box(voxels, width, height, lx, ly, lz, px, py, -8.0, 0.2, 2.4, 4.2, 2.0, 2.0, fur_pal, p_scale, 0.68, fur_spec)
+    add_box(voxels, width, height, lx, ly, lz, px, py, -8.0, 0.2, -4.4, 4.2, 2.0, 2.0, fur_pal, p_scale, 0.68, fur_spec)
+    add_box(voxels, width, height, lx, ly, lz, px, py, -4.2, 5.8, -3.2, 3.6, 2.2, 2.4, fur_pal, p_scale, 0.72, None)
+    add_box(voxels, width, height, lx, ly, lz, px, py, -4.2, 5.8, 0.8, 3.6, 2.2, 2.4, fur_pal, p_scale, 0.72, None)
 
-    tw = math.sin(t * 15.0) * 1.3
-    for bx, by, bw, bh in (
+    tw: float = math.sin(t * 15.0) * 1.3
+    tail_segs: tuple[
+        tuple[float, float, float, float],
+        tuple[float, float, float, float],
+        tuple[float, float, float, float],
+        tuple[float, float, float, float],
+    ] = (
         (4.0, 2.5, 2.8, 1.8),
         (6.4, 0.4, 2.2, 2.8),
         (8.2, -1.4 + tw * 0.5, 3.2, 1.8),
         (10.6, -4.2 + tw, 2.8, 3.6),
-    ):
-        add_box(px, py, bx, by, -1.0, bw, bh, 2.0, bolt_pal, scale=p_scale, step=0.68, spec=FUR_SPEC)
+    )
+    for t_seg in tail_segs:
+        bx_t: float = t_seg[0]
+        by_t: float = t_seg[1]
+        bw_t: float = t_seg[2]
+        bh_t: float = t_seg[3]
+        add_box(voxels, width, height, lx, ly, lz, px, py, bx_t, by_t, -1.0, bw_t, bh_t, 2.0, bolt_pal, p_scale, 0.68, fur_spec)
 
-    voxels.sort(key=lambda item: item[0])
-    for _, sx, sy, col in voxels:
-        buf[sy][sx] = col
+    voxels.sort(key=obtenir_z)
+    for vox in voxels:
+        sx_v: int = vox[1]
+        sy_v: int = vox[2]
+        col_v: tuple[int, int, int] = vox[3]
+        buf[sy_v][sx_v] = col_v
 
-    # 3. ÉCLAIRS & ÉTINCELLES
     if bolt_reach > 0.0:
-        ox_s = px - 8.5
-        oy_s = py - 2.0
-        tx_e = hx - 2.0
-        ty_e = hy - 2.0
+        ox_s: float = px - 8.5
+        oy_s: float = py - 2.0
+        tx_e: float = hx - 2.0
+        ty_e: float = hy - 2.0
 
-        cur_x = ox_s + (tx_e - ox_s) * bolt_reach
-        cur_y = oy_s + (ty_e - oy_s) * bolt_reach
+        cur_x: float = ox_s + (tx_e - ox_s) * bolt_reach
+        cur_y: float = oy_s + (ty_e - oy_s) * bolt_reach
 
-        paint_bolt(ox_s, oy_s, cur_x, cur_y, segs=16, amp=4.0, freq=20.0, seed=0.0, thickness=1)
-        paint_bolt(ox_s, oy_s - 2.5, cur_x, cur_y - 4.5, segs=14, amp=3.8, freq=23.0, seed=2.1, thickness=1)
-        paint_bolt(ox_s, oy_s + 2.5, cur_x, cur_y + 4.5, segs=14, amp=3.8, freq=21.0, seed=4.4, thickness=1)
+        paint_bolt(buf, width, height, t, elec_core, elec_yellow, elec_gold, elec_cyan, ox_s, oy_s, cur_x, cur_y, 16, 4.0, 20.0, 0.0, 1)
+        paint_bolt(buf, width, height, t, elec_core, elec_yellow, elec_gold, elec_cyan, ox_s, oy_s - 2.5, cur_x, cur_y - 4.5, 14, 3.8, 23.0, 2.1, 1)
+        paint_bolt(buf, width, height, t, elec_core, elec_yellow, elec_gold, elec_cyan, ox_s, oy_s + 2.5, cur_x, cur_y + 4.5, 14, 3.8, 21.0, 4.4, 1)
 
         for b_idx in range(4):
-            b_frac = 0.25 + b_idx * 0.18
+            b_frac: float = 0.25 + b_idx * 0.18
             if b_frac <= bolt_reach:
-                bx_start = ox_s + (tx_e - ox_s) * b_frac
-                by_start = oy_s + (ty_e - oy_s) * b_frac + math.sin(b_frac * 16.0 + t * 35.0) * 2.5
-                dir_y = -1.0 if b_idx % 2 == 0 else 1.0
+                bx_start: float = ox_s + (tx_e - ox_s) * b_frac
+                by_start: float = oy_s + (ty_e - oy_s) * b_frac + math.sin(b_frac * 16.0 + t * 35.0) * 2.5
+                dir_y: float = 1.0
+                if b_idx % 2 == 0:
+                    dir_y = -1.0
                 paint_bolt(
+                    buf,
+                    width,
+                    height,
+                    t,
+                    elec_core,
+                    elec_yellow,
+                    elec_gold,
+                    elec_cyan,
                     bx_start,
                     by_start,
                     bx_start - 7.5,
                     by_start + dir_y * (6.5 + (b_idx % 2) * 3.0),
-                    segs=7,
-                    amp=2.2,
-                    freq=18.0,
-                    seed=b_idx * 1.9,
-                    thickness=0,
+                    7,
+                    2.2,
+                    18.0,
+                    b_idx * 1.9,
+                    0,
                 )
 
-    spark_count = 14
+    spark_count: int = 14
     for i in range(spark_count):
-        ang = t * 8.5 + i * (2.0 * math.pi / spark_count)
-        rad = 7.5 + 2.5 * math.sin(t * 10.0 + i)
-        sx = int(round(px + math.cos(ang) * rad))
-        sy = int(round(py + math.sin(ang) * rad * 0.85))
-        if 0 <= sx < W and 0 <= sy < H and buf[sy][sx] is None:
-            buf[sy][sx] = ELEC_CYAN if i % 3 == 0 else ELEC_YELLOW
+        ang: float = t * 8.5 + i * (2.0 * math.pi / spark_count)
+        rad: float = 7.5 + 2.5 * math.sin(t * 10.0 + i)
+        sx_s: int = int(round(px + math.cos(ang) * rad))
+        sy_s: int = int(round(py + math.sin(ang) * rad * 0.85))
+        if 0 <= sx_s < width and 0 <= sy_s < height and buf[sy_s][sx_s] is None:
+            if i % 3 == 0:
+                buf[sy_s][sx_s] = elec_cyan
+            else:
+                buf[sy_s][sx_s] = elec_yellow
 
-    return _buf_to_lines(buf)
+    res: list[str] = buf_to_lines(buf, width, height)
+    return res
 
 
-def _play_animation(duration: float, fps: int, label: str, mode: str) -> None:
-    if os.name == "nt":
-        os.system("")
+def play_animation(duration: float, fps: int, label: str, mode: str) -> None:
+    width: int = 76
+    frame_time: float = 1.0 / fps
+    pad: str = "                    "
 
-    sys.stdout.write("\x1b[?25l\x1b[2J")
-    sys.stdout.flush()
+    print("\x1b[?25l\x1b[2J", end="", flush=True)
+    t0: float = time.time()
+    now: float = 0.0
 
-    frame_time = 1.0 / fps
-    t0 = time.perf_counter()
+    while now < duration:
+        p: float = now / duration
+        if p > 1.0:
+            p = 1.0
 
-    try:
-        while True:
-            now = time.perf_counter() - t0
-            if now >= duration:
-                break
+        jump_t: float = 0.0
+        arc_lift: float = 0.0
+        fall_t: float = 0.0
+        charge: float = 0.0
+        bolt_reach: float = 0.0
 
-            p = min(1.0, now / duration)
-
-            if mode == "pounce_fall":
-                if p < 0.45:
-                    u = p / 0.45
-                    jump_t = u ** 1.35
-                    arc_lift = -9.5 * math.sin(u * math.pi)
-                    fall_t = 0.0
-                elif p < 0.80:
-                    u = (p - 0.45) / 0.35
-                    jump_t = 1.0
-                    arc_lift = -2.0 * math.sin(u * math.pi)
-                    fall_t = 1.0 - ((1.0 - u) ** 2.0)
-                else:
-                    jump_t = 1.0
-                    arc_lift = 0.0
-                    fall_t = 1.0
-                charge = 0.2
-                bolt_reach = 0.0
-            else:  # "thunderbolt"
-                jump_t = 0.0
+        if mode == "pounce_fall":
+            if p < 0.45:
+                u: float = p / 0.45
+                jump_t = u ** 1.35
+                arc_lift = -9.5 * math.sin(u * math.pi)
+                fall_t = 0.0
+            elif p < 0.80:
+                u2: float = (p - 0.45) / 0.35
+                jump_t = 1.0
+                arc_lift = -2.0 * math.sin(u2 * math.pi)
+                fall_t = 1.0 - ((1.0 - u2) ** 2.0)
+            else:
+                jump_t = 1.0
                 arc_lift = 0.0
-                if p < 0.22:
-                    charge = p / 0.22
+                fall_t = 1.0
+            charge = 0.2
+            bolt_reach = 0.0
+        else:
+            jump_t = 0.0
+            arc_lift = 0.0
+            if p < 0.22:
+                charge = p / 0.22
+                bolt_reach = 0.0
+                fall_t = 0.0
+            elif p < 0.65:
+                u3: float = (p - 0.22) / 0.43
+                charge = 1.0
+                bolt_reach = u3 * 2.4
+                if bolt_reach > 1.0:
+                    bolt_reach = 1.0
+                fall_t = 1.0 - ((1.0 - u3) ** 2.0)
+            else:
+                u4: float = (p - 0.65) / 0.35
+                charge = 1.0 - u4
+                if charge < 0.0:
+                    charge = 0.0
+                bolt_reach = 1.0 - u4 * 1.5
+                if bolt_reach < 0.0:
                     bolt_reach = 0.0
-                    fall_t = 0.0
-                elif p < 0.65:
-                    u = (p - 0.22) / 0.43
-                    charge = 1.0
-                    bolt_reach = min(1.0, u * 2.4)
-                    fall_t = 1.0 - ((1.0 - u) ** 2.0)
-                else:
-                    u = (p - 0.65) / 0.35
-                    charge = max(0.0, 1.0 - u)
-                    bolt_reach = max(0.0, 1.0 - u * 1.5)
-                    fall_t = 1.0
+                fall_t = 1.0
 
-            frame = _draw_scene(now, jump_t, arc_lift, fall_t, charge, bolt_reach)
-            cols = shutil.get_terminal_size((80, 32)).columns
-            pad = " " * max(0, (cols - W) // 2)
+        frame: list[str] = draw_scene(now, jump_t, arc_lift, fall_t, charge, bolt_reach)
+        padded_lines: list[str] = []
+        for row in frame:
+            padded_lines.append(pad + row + "\x1b[K")
 
-            out = "\x1b[H" + "\n".join(pad + row for row in frame)
-            out += f"\n{pad}\x1b[38;2;255;226;95m{label}\x1b[0m"
-            sys.stdout.write(out)
-            sys.stdout.flush()
+        out: str = "\x1b[H" + "\n".join(padded_lines)
+        out = out + f"\n{pad}\x1b[38;2;255;226;95m{label}\x1b[0m\x1b[K"
+        print(out, end="", flush=True)
 
-            spent = time.perf_counter() - t0 - now
-            delay = frame_time - (spent % frame_time)
-            if delay > 0:
-                time.sleep(delay)
-    finally:
-        sys.stdout.write("\x1b[?25h\x1b[0m\n")
-        sys.stdout.flush()
+        spent: float = (time.time() - t0) - now
+        delay: float = frame_time - (spent % frame_time)
+        remaining: float = duration - (time.time() - t0)
+        if delay > remaining:
+            delay = remaining
+        if delay > 0.0:
+            time.sleep(delay)
+
+        now = time.time() - t0
+
+    print("\x1b[?25h\x1b[0m")
 
 
 def pika(duration: float = 2.8, fps: int = 24) -> None:
-    """Joue l'animation de Pikachu qui bondit et fait tomber l'humain, puis rend la main."""
-    _play_animation(duration=duration, fps=fps, label="Pikachu bondit vers vous !", mode="pounce_fall")
+    play_animation(duration=duration, fps=fps, label="Pikachu bondit vers vous !", mode="pounce_fall")
 
 
 def attaque_eclair(duration: float = 2.6, fps: int = 24) -> None:
-    """Joue l'animation d'attaque Éclair avec chute de l'humain, puis rend la main."""
-    _play_animation(duration=duration, fps=fps, label="Pikachu lance Attaque Éclair !", mode="thunderbolt")
+    play_animation(duration=duration, fps=fps, label="Pikachu lance Attaque Éclair !", mode="thunderbolt")
