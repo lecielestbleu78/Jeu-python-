@@ -38,7 +38,7 @@ def page12(gameState: dict) -> int:     #montagne1
             while choix == "0":
                 choix : str = input("> ").lower()
                 if choix == "oui" or choix == "o":
-                    gameState["inventaire"]["arme"] = {"id": "massue", "atk" : {"nom" : "Charge frontale [dégats : 5, affaiblissement : 3]" , "dégat" : 5, "affaiblissement" : 3}, "atkspé" : {"nom" : "Ancrage des cîmes[dégats : 8]", "dégat" : 8} , "atkult" : {"nom" : "martelage des pionniers[dégats : 16]" , "dégat" : 16 , "max" : 2 }}
+                    gameState["inventaire"]["arme"] = {"id": "massue", "atk" : {"nom" : "Charge frontale [dégats : 5, affaiblissement : 3]" , "dégat" : 5, "affaiblissement" : 3}, "atkspé" : {"nom" : "Ancrage des cîmes[dégats : 8]", "dégat" : 8} , "atkult" : {"nom" : "Martelage des pionniers[dégats : 16]" , "dégat" : 16 , "max" : 2 }}
                     print("\nArme changée.")
                 elif choix == "non" or choix == "n":
                     print("\nArme non changée.")
