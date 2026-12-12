@@ -91,7 +91,7 @@ def roulette_russe(gameState: dict):
                 print("\n*Le trafiquant vous donne l'arme gratuitement.*")
                 time.sleep(1)
                 print("\n*Vous obtenez un pistolet abimé.*")
-                gameState["inventaire"]["arme"] = {"id": "pistolet", "atk" : {"nom" : "balle spectrale [dégat: 5, affaiblissement : 3]" , "dégat" : 5, "affaiblissement" : 3}, "atkspé" : {"nom" : "cendre des enfers [dégat: 13]", "dégat" : 13} , "atkult" : {"nom" : "jugement du barillet [dégat: 40]" , "dégat" : 40 , "max" : 1}}
+                gameState["inventaire"]["arme"] = {"id": "pistolet", "atk" : {"nom" : "Balle spectrale [dégats : 5, affaiblissement : 3]" , "dégat" : 5, "affaiblissement" : 3}, "atkspé" : {"nom" : "Cendre des enfers [dégats : 13]", "dégat" : 13} , "atkult" : {"nom" : "Jugement du barillet [dégats : 40]" , "dégat" : 40 , "max" : 1}}
                 time.sleep(2)
             elif resultat == 0:
                 time.sleep(2)
