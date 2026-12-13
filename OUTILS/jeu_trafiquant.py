@@ -61,7 +61,7 @@ def roulette_russe(gameState: dict):
     balles = [0, 0, 0, 0, 0, 1]
     random.shuffle(balles)
     resultat = 0
-    phrase = ["Félicitation, à moi.", "Vous avez eu de la chance à mon tour.", "J'espère avoir autant de chance que vous.", "A moi de jouer.", "Place aux choses sérieuses.", "Je vais tenter ma chance.", "J'espère que la chance sera de mon côté.", "Je croise les doigts.", "J'espère que la balle ne sera pas pour moi.", "Je n'ai pas peur de mourir."]
+    phrase = ["Félicitations, à moi.", "Vous avez eu de la chance à mon tour.", "J'espère avoir autant de chance que vous.", "A moi de jouer.", "Place aux choses sérieuses.", "Je vais tenter ma chance.", "J'espère que la chance sera de mon côté.", "Je croise les doigts.", "J'espère que la balle ne sera pas pour moi.", "Je n'ai pas peur de mourir."]
     while resultat != 1 and len(balles) > 0:
         resultat = balles.pop()
         print("\nAppuyez sur Entrée pour tourner le barillet et tirer.")
@@ -91,7 +91,7 @@ def roulette_russe(gameState: dict):
                 time.sleep(2)
                 print("\n*Le trafiquant vous donne l'arme gratuitement.*")
                 time.sleep(1)
-                print("\n*Vous obtenez un pistolet abimé.*")
+                print("\n*Vous obtenez un pistolet abîmé.*")
                 gameState["inventaire"]["arme"] = {"id": "pistolet", "atk" : {"nom" : "Balle spectrale [dégats : 5, affaiblissement : 3]" , "dégat" : 5, "affaiblissement" : 3}, "atkspé" : {"nom" : "Cendre des enfers [dégats : 13]", "dégat" : 13} , "atkult" : {"nom" : "Jugement du barillet [dégats : 40]" , "dégat" : 40 , "max" : 1}}
                 time.sleep(2)
             elif resultat == 0:

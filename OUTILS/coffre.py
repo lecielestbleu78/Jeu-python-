@@ -10,7 +10,7 @@ def coffre(gameState : dict):
         "Nous sommes riches aussi de nos défauts."
     )
     combinaison = ("Étoile", "Arbres", "Perfection")
-    print("\nVous déciez de tenter d'ouvrir le coffre.")
+    print("\nVous décidez de tenter d'ouvrir le coffre.")
     time.sleep(1)
     print("\nTrois cadenas ferment le coffre et vous devez trouver la bonne combinaison pour l'ouvrir.")
     time.sleep(2)
@@ -23,7 +23,7 @@ def coffre(gameState : dict):
     if choix == "1":
         print("\nL'écran ouvre un portail et vous êtes transporté dans un mini-jeu.")
         time.sleep(2)
-        print("\nVous atterissez en haut d'une montagne et trois immenses cadenas flottent devant vous.")
+        print("\nVous atterrissez en haut d'une montagne et trois immenses cadenas flottent devant vous.")
         time.sleep(2)
         print("\nUne prêtresse apparaît et vous explique les règles du jeu.")
         time.sleep(2)
@@ -31,7 +31,7 @@ def coffre(gameState : dict):
         time.sleep(2)
         print("\n[Prêtresse] : Pour ouvrir le coffre, vous devez trouver la bonne combinaison.")
         time.sleep(2)
-        print("\n[Prêtresse] : Pour cela, vous devrez résoudre trois énigmes (avec trois chances par énigmes). Vous pouvez demander un indice, mais vous n'en aurez que deux.")
+        print("\n[Prêtresse] : Pour cela, vous devrez résoudre trois énigmes (avec trois chances par énigme). Vous pouvez demander un indice, mais vous n'en aurez que deux.")
         time.sleep(2)
         print("\n[Prêtresse] : Commençons, la première énigme est la suivante :")
         time.sleep(2)
@@ -127,7 +127,7 @@ def coffre(gameState : dict):
                             else:
                                 choix = "0"
                     else:
-                        print("\n[Prêtresse] : Vous avez échouez à la seconde partie des épreuves, dommage pour vous.")
+                        print("\n[Prêtresse] : Vous avez échoué à la seconde partie des épreuves, dommage pour vous.")
                         time.sleep(2)
                         print("\nMalgré cela, je vous offre en récompense je vous donne le bâton de Yomotsu-shikome")
                         time.sleep(2)
@@ -136,7 +136,7 @@ def coffre(gameState : dict):
                         while choix == "0":
                             choix : str = input("> ").lower()
                             if choix == "oui" or choix == "o":
-                                gameState["inventaire"]["arme"] = {"id": "bâton de Yomotsu-shikome", "atk" : {"nom" : "Châtiment spectral [dégats : 7]" , "dégat" : 7, "affaiblissement" : 3}, "atkspé" : {"nom" : "Cri des maudits [dégats : 8]", "dégats" : 8} , "atkult" : {"nom" : "Yomotsu no Ōja [dégats : 15, poison : 4]" , "dégat" : 15 , "max" : 1 , "poison" : 4}}
+                                gameState["inventaire"]["arme"] = {"id": "bâton de Yomotsu-shikome", "atk" : {"nom" : "Châtiment spectral [dégats : 7]" , "dégat" : 7, "affaiblissement" : 3}, "atkspé" : {"nom" : "Cri des maudits [dégats : 8]", "dégat" : 8} , "atkult" : {"nom" : "Yomotsu no Ōja [dégats : 15, poison : 4]" , "dégat" : 15 , "max" : 1 , "poison" : 4}}
                                 print("\nArme changée.")
                             elif choix == "non" or choix == "n":
                                 print("\nArme non changée.")
@@ -157,7 +157,7 @@ def coffre(gameState : dict):
 
 
 def carte():
-    print("\nLa carte vous montre deux emplacement.")
+    print("\nLa carte vous montre deux emplacements.")
     time.sleep(1)
     print("\n1 - Y aller    2 - Ne pas y aller")
     choix : str = input(">")
