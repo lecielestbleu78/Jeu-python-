@@ -1,4 +1,5 @@
 from OUTILS.masque import masque
+from OUTILS.combat import combat
 import time
 def page27(gameState: dict) -> int :
     res: int = -2
@@ -11,7 +12,7 @@ def page27(gameState: dict) -> int :
         print("\nVous prenez vos jambes à votre cou.")
     elif choix == "2":
         print("\nVous décidez de vous jeter dans le feu.")
-        time;sleep(1)
+        time.sleep(1)
         if gameState["inventaire"]["armure"]["id"]== "armure dragon":
             gameState["vie"]+=30
             gameState["force"]+=50
@@ -25,7 +26,9 @@ def page27(gameState: dict) -> int :
     elif choix == "3" :
         if combat(gameState, "le dragon") is True:
             res =29
-        print("\nVous êtes parvenu à terrasser ce dragon vous sentez son énergie vous envahir et vous guider.")
+            print("\nVous êtes parvenu à terrasser ce dragon vous sentez son énergie vous envahir et vous guider.")
+        else:
+            res = -1
     else :
         res = 27
     masque(gameState)

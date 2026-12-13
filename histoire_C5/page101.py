@@ -19,10 +19,8 @@ def page101(gameState: dict) -> int:
         print("\nVous vous jeter sauvagement sur eux.")
         if combat(gameState, "les orcs") is True :
             res = 102
-        elif combat(gameState, "les orcs") is False :
+        else:
             res = -1
-        else :
-            print("ERREUR COMBAT")
     else:
         res = 101
     masque(gameState)

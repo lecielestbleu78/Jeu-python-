@@ -34,8 +34,8 @@ def page50(gameState: dict) -> int:     #vallée 1
             print("Les gobelins étaient trop nombreux, vous mourrez.")
             time.sleep(1)
             res = -1
-        elif combat(gameState, "les gobelins") is True:
-            print("\nLe combat a été rude mais votre armure vous a permis de ganer la bataille.")
+        else:
+            print("\nLe combat a été rude mais votre armure vous a permis de gagner la bataille.")
             time.sleep(1)
             res = 54
     elif choix == "3":
