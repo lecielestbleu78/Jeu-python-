@@ -10,7 +10,7 @@ def page25(gameState: dict) -> int :
         print("\nLe chemin que vous avez choisi d'emprunter descend abruptement et est très glissant")
         print("\nVous voyez une racine qui dépasse des parois du tunnel et vous y accrochez")
         time.sleep(2)
-        if qte(45):
+        if qte(25):
             res = 25
             print("\nVous avez réussi à vous hisser grâce à la racine qui dépassait et êtes revenu à là où vous étiez avant de glissé")
         else :res = 28
