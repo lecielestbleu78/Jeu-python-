@@ -10,15 +10,16 @@ def page155(gameState: dict) -> int :
         time.sleep(2)
         print("\nVous trouvez quand même dans un recoin une paire de dague de l'ombre.")
         choix = "0"
-            while choix == "0":
-                choix : str = input("> ").lower()
-                if choix == "oui" or choix == "o":
-                    gameState["inventaire"]["arme"] = {"id": "dague de l'ombre", "atk": {"dégat": 4, "nom": "entaille des morts"}, "atk spé": {"dégat": 7, "nom": "pourfendeur clandestin"}, "atk ult": {"dégat": 13, "nom": "jugement d'Hadès"}}
-                    print("\nArme changée.")
-                elif choix == "non" or choix == "n":
-                    print("\nArme non changée.")
-                else:
-                    choix = "0"
+        print("\nVoulez-vous changer d'arme ?")
+        while choix == "0":
+            choix : str = input("> ").lower()
+            if choix == "oui" or choix == "o":
+                gameState["inventaire"]["arme"] = {"id": "dague de l'ombre", "atk" : {"nom" : "Entaille des morts [dégats : 4, affaiblissement : 6]" , "dégat" : 4, "affaiblissement" : 6}, "atkspé" : {"nom" : "Pourfendeur clandestin [dégats : 7]", "dégat" : 7} , "atkult" : {"nom" : "Jugement d'Hadès [dégats : 14]" , "dégat" : 14 , "max" : 3}}
+                print("\nArme changée.")
+            elif choix == "non" or choix == "n":
+                print("\nArme non changée.")
+            else:
+                choix = "0"
 
         time.sleep(1)
         res= 156
@@ -33,15 +34,16 @@ def page155(gameState: dict) -> int :
         time.sleep(2)
         print("\nVous trouvez dans les vestiaires un arc  ancien et des flèches")
         choix = "0"
-            while choix == "0":
-                choix : str = input("> ").lower()
-                if choix == "oui" or choix == "o":
-                    gameState["inventaire"]["arme"] = {"id": "arc ancien", "atk": {"dégat": 5, "nom": "flèche ardente"}, "atk spé": {"dégat": 6, "nom": "oeil de Thésée"}, "atk ult": {"dégat": 10, "nom": "pluie des esprits"}}
-                    print("\nArme changée.")
-                elif choix == "non" or choix == "n":
-                    print("\nArme non changée.")
-                else:
-                    choix = "0"
+        print("\nVoulez-vous changer d'arme ?")
+        while choix == "0":
+            choix : str = input("> ").lower()
+            if choix == "oui" or choix == "o":
+                gameState["inventaire"]["arme"] = {"id": "arc ancien", "atk" : {"nom" : "Flèche ardente [dégats : 6]" , "dégat" : 6}, "atkspé" : {"nom" : "Oeil de Thésée [dégats : 6]", "dégat" : 6} , "atkult" : {"nom" : "Pluie des esprits [dégats : 10]" , "dégat" : 20 , "max" : 1 }}
+                print("\nArme changée.")
+            elif choix == "non" or choix == "n":
+                print("\nArme non changée.")
+            else:
+                choix = "0"
         time.sleep(1)
         res = 156
     else :

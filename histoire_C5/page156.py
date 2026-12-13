@@ -35,9 +35,9 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
         choix : str = input(">").strip().lower()
         if choix == "coffre 4" or choix == "4":
             print("\n")
-            text_asc("Tu as réussi, bien joué...")
+            texte_asc("Tu as réussi, bien joué...")
             print("\n")
-            text_asc("Je t'accorde en échange un voeu.")
+            texte_asc("Je t'accorde en échange un voeu.")
             print("\n Que voulez-vous :")
             print("\n1 - Vivre en paix avec votre famille dans la partie cachée de la grotte    2 - Devenir l'homme le plus puissant du monde    3 - Vivre avec toute votre cité dans cette grotte")
             choix : str = input("> ")
@@ -52,7 +52,7 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
             elif choix == "2":
                 print("\nLa statue lève les bras et dis soudain:")
                 time.sleep(1)
-                text_asc("L'égoïsme est le poison de l'amitié. Balzac")
+                texte_asc("L'égoïsme est le poison de l'amitié. Balzac")
                 time.sleep(2)
                 print("la statue vous attrape et vous tue.")
                 time.sleep(2)

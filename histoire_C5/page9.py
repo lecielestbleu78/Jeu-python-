@@ -4,7 +4,7 @@ from OUTILS.masque import masque
 
 def page9(gameState: dict) -> int:     #extérieur
     res: int = -2
-
+    time.sleep(1)
     print("\nVous remarquez qu'un sac était fournit avec l'équipement.")
     time.sleep(1)
     print("\nCe sac contient plusieurs objet : un masque, une montre et un canif")
@@ -12,7 +12,7 @@ def page9(gameState: dict) -> int:     #extérieur
     gameState["inventaire"]["masque"] = {"durabilité": 200}
     gameState["inventaire"]["montre"] = {"qualité": 1}
     if "arme" not in gameState["inventaire"]:
-            gameState["inventaire"]["arme"] = {"id": "canif", "atk" : {"nom" : "coup bas [dégat: 5, affaiblissement : 3]" , "dégat" : 5, "affaiblissement" : 3}, "atkspé" : {"nom" : "lame cachée [dégat: 5]", "dégat" : 5} , "atkult" : {"nom" : "baiser d'acier [dégat: 10, poison : 2]" , "dégat" : 10 , "max" : 1 , "poison" : 2}}
+            gameState["inventaire"]["arme"] = {"id": "canif", "atk" : {"nom" : "Coup bas [dégats : 5, affaiblissement : 3]" , "dégat" : 5, "affaiblissement" : 3}, "atkspé" : {"nom" : "Lame cachée [dégats : 5]", "dégat" : 5} , "atkult" : {"nom" : "Baiser d'acier [dégats : 10, poison : 2]" , "dégat" : 10 , "max" : 1 , "poison" : 2}}
     
     print("\nAppuyez sur Entrée pour continuer...")
     input()
