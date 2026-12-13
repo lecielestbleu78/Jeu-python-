@@ -8,9 +8,14 @@ def page102(gameState: dict) -> int:
     if "os de gobelin" in gameState["inventaire"]:
         print("\nLe bébé loup essaie de prendre votre os de gobelin dans votre sac.")
         gameState["familier"] = {"nom" :"bébé loup des lunes"}
+        gameState["inventaire"].remove("os de gobelin")
+        print("\nIl y arrive et vous suit maintenant.")
     elif "viande de bouquetin" in gameState["inventaire"]:
+        gameState["inventaire"].remove("viande de bouquetin")
         print("\nLe bébé loup essaie de prendre votre viande de bouquetin dans votre sac.")
         gameState["familier"] = {"nom" :"bébé loup des lunes"}
-    print("\nIl y arrive et vous suit maintenant.")
+        print("\nIl y arrive et vous suit maintenant.")
+    else:
+        print("\nLe loup a eu peur de vous, il s'est enfui")
     res = 108
     return res
