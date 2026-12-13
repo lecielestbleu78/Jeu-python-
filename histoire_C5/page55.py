@@ -10,13 +10,11 @@ def page55(gameState: dict) -> int:     #vallée 2
     if combat(gameState ,"le tigre") is True:
         print("\nLe combat était acharné, vous vous y êtes dédié corps et âme.")
         time.sleep(2)
-        print("\nVoys avez éliminer la cible.")
+        print("\nVous avez éliminer la cible.")
         res = 100
-    elif combat(gameState , "le tigre") is False:
+    else:
         print("\nLe tigre était trop fort pour vous, vous avez échoué.")
         time.sleep(1)
         res = -1
-    else:
-        res = 55
     masque(gameState)
     return res

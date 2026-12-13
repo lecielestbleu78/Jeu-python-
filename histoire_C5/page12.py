@@ -49,7 +49,7 @@ def page12(gameState: dict) -> int:     #montagne1
             print("\nAppuyez sur Entrée pour continuer...")
             input()
             res = 14
-        elif combat(gameState , "le bouquetin") is False:
+        else:
             print("\nLe bouquetin est plus fort que vous, vous tombez de la montagne en glissant.")
             print("\nAppuyez sur Entrée pour continuer...")
             gameState["vie"] = 50
