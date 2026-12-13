@@ -21,6 +21,7 @@ def page22(gameState: dict) -> int :
             print("\nVous êtes beaucoup trop lourd avec votre armure de combat et une branche cède sous votre poids.")
             time.sleep(2)
             print("\nVous tombez au sol et perdez 40 PV")
+            gameState["vie"] -= 40
             time.sleep(1)
             res =23
         elif gameState["inventaire"]["armure"]["id"] == "armure éclaireur" :
