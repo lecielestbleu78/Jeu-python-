@@ -93,8 +93,7 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
             time.sleep(1)
             if qte(30) is True:
                 print("\nUn squelette apparait.")
-                combat(gameState, "le squelette")
-                if True:
+                if combat(gameState, "le squelette") is True:
                     print("\nUne porte s'ouvre devant vous...")
                     time.sleep(2)
                     print("\nElle cachait une immense forêt préservée de l'enfer")
@@ -102,6 +101,8 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
                     print("\nVous décidez de rentrer à la cité pour ramener tous les habitants.")
                     time.sleep(2)
                     res = 0
+                else:
+                    res = -1
             else:
                 print("\nLe jeu s'éteint.")
                 time.sleep(1)

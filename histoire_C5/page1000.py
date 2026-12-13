@@ -9,11 +9,10 @@ def page1000(gameState: dict) -> int :
     time.sleep(2)
     print("\n1 - Recommencer    2 - Quitter")
     choix : str = input("> ")
+    while choix != "1" and choix != "2":
+        choix : str = input("> ")
     if choix == "1":
         res = 1
-    elif choix == "2":
+    else:
         res = 0
-
-    else :
-        res = 1000
     return res

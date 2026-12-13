@@ -3,7 +3,7 @@ from OUTILS.combat import combat
 #TESTTT 
 def page1(gameState: dict) -> int:
     res: int = -2                     # page start
-    print("\nVous vivez dans la cité sous terraine dans laquelle vous êtes né.")
+    print("\nVous vivez dans la cité souterraine dans laquelle vous êtes né.")
     time.sleep(1)
     print("\nPersonne ne sait ce qu'il se passe dehors si ce n'est que l'air y est irrespirable")
     time.sleep(1)
