@@ -22,6 +22,7 @@ def jeu_trafiquant(gameState: dict):
             print("\n[Trafiquant] : Je ne peux pas vous donner l'arme gratuitement, mais je peux vous proposer un jeu de roulette russe.")
             time.sleep(2)
             print("\n*Le jeu se déroule dans une autre dimension où votre mort n'est pas réelle.")
+            time.sleep(2)
             print("\n[Trafiquant] : Si vous gagnez, je vous donnerai l'arme gratuitement.")
             time.sleep(2)
             print("\n1 - Jouer à la roulette russe    2 - Refuser et partir")
