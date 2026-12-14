@@ -18,39 +18,38 @@ def mastermind(tentative):
             chiffre : int =random.randint(0,9)
         code.append(chiffre)
     étapetentative:int=0
+    print(code)
     
     
     #tentative de trouver le code
     for i in range(tentative):
         bienplacé = 0
-        while étapetentative < tentative and bienplacé!=4:
+        while (étapetentative < tentative) and (bienplacé!=4):
             codemodifié : list = code.copy()
             étapetentative +=1
             étape : int = 0
             texte = input("Entrez 4 chiffres séparés par des virgules")
             texte = texte.strip()
             test = texte.split(",")
+        
             
             while len(test) != 4:                                              #vérifie si le test est valide 
                 print("Réessaie en mettant 4 chiffres")
                 print("Entrez 4 chiffres séparés par des virgules")
                 texte = input(">")
                 test = texte.split(",")
-            bienplacé = 0
-            danslecode = 0
             
             
             #Test de la tentative comparé au code à trouver
+            étape : int = 0
             for chiffredutest in test:
-                if int(chiffredutest) == codemodifié[étape]:
-                    bienplacé += 1
-                    codemodifié[étape]=-200
-                elif int(chiffredutest) in codemodifié:
-                    danslecode += 1
-                    codemodifié[étape]=-200
+                if  int(chiffredutest) == codemodifié[étape]:
+                    print("chiffre numéro",étape+1,"bien placé")
+                    bienplacé+=1
+                elif int(chiffredutest) in codemodifié:                   
+                    print("chiffre numéro",étape+1,"dans le code mais mal placé")
                 étape += 1
             print("\nVotre tentative était :",test)
-            print("Il y a", bienplacé, "chiffres bien placés et,",danslecode,"chiffres dans le code mais mal placés")
         res = False
         if bienplacé == 4:
             res = True
@@ -58,13 +57,7 @@ def mastermind(tentative):
         else :
             print("Vous n'avez pas réussi à trouver dans le nombre imparti de tentative")
             res=False
-    return res
+        return res
 
 
-        
-            
-        
-    
-        
-    
     
