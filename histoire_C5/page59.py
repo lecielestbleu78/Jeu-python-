@@ -11,7 +11,7 @@ def page59(gameState: dict) -> int:     #vallée 5
         res = 60
     elif choix == "2":
         print("\nVous récupérez une dent et un fil pour faire un pendentif qui augmente votre force.")
-        gameState["inventaire"]["armure"] = "aura du tigre"
+        gameState["inventaire"]["armure"] = {"id":"aura du tigre", "force" : 15, "agilité",17}
         time.sleep(1)
         print("\nVous remarquez que des loups vous observent en haut de la colline.")
         time.sleep(1)
