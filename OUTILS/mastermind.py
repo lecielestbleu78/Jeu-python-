@@ -28,13 +28,13 @@ def mastermind(tentative):
             codemodifié : list = code.copy()
             étapetentative +=1
             étape : int = 0
-            texte = input("Entrez 4 chiffres séparés par des virgules")
+            texte = input("\nEntrez 4 chiffres séparés par des virgules")
             texte = texte.strip()
             test = texte.split(",")
         
             
             while len(test) != 4:                                              #vérifie si le test est valide 
-                print("Réessaie en mettant 4 chiffres")
+                print("\nRéessaie en mettant 4 chiffres")
                 print("Entrez 4 chiffres séparés par des virgules")
                 texte = input(">")
                 test = texte.split(",")
@@ -55,7 +55,7 @@ def mastermind(tentative):
             res = True
             print("\n---------------------------------------------------------\nBRAVO! Vous avez craqué le code !")
         else :
-            print("Vous n'avez pas réussi à trouver dans le nombre imparti de tentative")
+            print("\nVous n'avez pas réussi à trouver dans le nombre imparti de tentative")
             res=False
         return res
 
