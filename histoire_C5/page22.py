@@ -31,10 +31,12 @@ def page22(gameState: dict) -> int :
             time.sleep(1)
             print("\nLes montagnes au loin, et une rivière qui coule dans une vallée voisine, au coeur de la forêt vous voyez de la fumée.")
             time.sleep(1)
-            print("Il y aussi un petit coffre en haut de l'arbre avec un code, le coffre est fermé mais vous essayez de le craquer")
+            print("\nIl y aussi un petit coffre en haut de l'arbre avec un code, le coffre est fermé mais vous essayez de le craquer")
             if mastermind(6) == True :
-                print("A l'intérieur du coffre se trouve une petite fiole avec une inscirption dessus qui mentionne 'potion de force'\nVous décidez de la boire et gagnez 7 de force")
+                time.sleep(1)
+                print("\nA l'intérieur du coffre se trouve une petite fiole avec une inscirption dessus qui mentionne 'potion de force'\nVous décidez de la boire et gagnez 7 de force")
                 gameState["force"] += 7
+                time.sleep(1)
             print("\nVous finissez par redescendre au pied de l'arbre.")
             time.sleep(1)
             res = 22
