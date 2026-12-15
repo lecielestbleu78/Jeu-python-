@@ -11,7 +11,7 @@ def menu() -> dict:
         "force": 1,
         "agilité": 1,
         "chance": 0,
-        "vie": 100,
+        "vie": 147,
         "inventaire": {},
         "familier": {},
         "maladie": {},
