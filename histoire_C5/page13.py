@@ -20,5 +20,7 @@ def page13(gameState: dict) -> int:     #montagne 2(1)
     else:
         res = 13
     
-    masque(gameState)
+    masque = masque(gameState)
+    if masque == 0:
+        res = -1
     return res

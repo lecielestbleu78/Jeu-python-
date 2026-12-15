@@ -7,5 +7,7 @@ def page105(gameState: dict) -> int:
     time.sleep(1)
     print("\nVous arrivez là-bas en héro et sauvez votre peuple (pour l'instant...)")
     res=0
-    masque(gameState)
+    masque = masque(gameState)
+    if masque == 0:
+        res = -1
     return res

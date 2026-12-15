@@ -16,7 +16,9 @@ def page20(gameState: dict) -> int :
         time.sleep(1)
     else :
         res = 20
-    masque(gameState)
+    masque = masque(gameState)
+    if masque == 0:
+        res = -1
 
     return res
         

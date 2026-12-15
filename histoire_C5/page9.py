@@ -19,5 +19,7 @@ def page9(gameState: dict) -> int:     #extérieur
     res = 10
     if combat(gameState,"le rat") is False :
         res = -1
-    masque(gameState)
+    masque = masque(gameState)
+    if masque == 0:
+        res = -1
     return res

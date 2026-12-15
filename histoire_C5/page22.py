@@ -50,5 +50,7 @@ def page22(gameState: dict) -> int :
         res=27
     else:
         res =22
-    masque(gameState) 
+    masque = masque(gameState)
+    if masque == 0:
+        res = -1
     return res
