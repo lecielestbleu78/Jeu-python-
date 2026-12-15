@@ -1,7 +1,7 @@
 import time
 from OUTILS.combat import combat
 from OUTILS.masque import masque
-
+from ASCII.rat import ascii_rat
 def page9(gameState: dict) -> int:     #extérieur
     res: int = -2
     time.sleep(1)
@@ -17,9 +17,10 @@ def page9(gameState: dict) -> int:     #extérieur
     print("\nAppuyez sur Entrée pour continuer...")
     input()
     res = 10
+    ascii_rat()
     if combat(gameState,"le rat") is False :
         res = -1
-    masque = masque(gameState)
-    if masque == 0:
+    etat_masque = masque(gameState)
+    if etat_masque == 0:
         res = -1
     return res

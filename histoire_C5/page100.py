@@ -18,8 +18,8 @@ def page100(gameState: dict) -> int:
         res = 107
     else :
         res = 100
-    masque = masque(gameState)
-    if masque == 0:
+    etat_masque = masque(gameState)
+    if etat_masque == 0:
         res = -1
     return res
         

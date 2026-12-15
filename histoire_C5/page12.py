@@ -59,7 +59,7 @@ def page12(gameState: dict) -> int:     #montagne1
         print("\nChoix invalide")
         res = 12
     
-    masque = masque(gameState)
-    if masque == 0:
+    etat_masque = masque(gameState)
+    if etat_masque == 0:
         res = -1
     return res

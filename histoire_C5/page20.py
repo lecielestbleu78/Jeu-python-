@@ -16,8 +16,8 @@ def page20(gameState: dict) -> int :
         time.sleep(1)
     else :
         res = 20
-    masque = masque(gameState)
-    if masque == 0:
+    etat_masque = masque(gameState)
+    if etat_masque == 0:
         res = -1
 
     return res
