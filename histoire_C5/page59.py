@@ -16,7 +16,7 @@ def page59(gameState: dict) -> int:     #vallée 5
         while choix != "oui" and choix != "non":
             choix : str = input(">").lower().strip()
         if choix == "oui":
-            gameState["inventaire"]["arme"] = {"id": "fléau des esprits", "atk" : {"nom" : "Siphon de rédemption [dégats : 7]" , "dégat" : 7}, "atkspé" : {"nom" : "Carillon d'absolution [soins : 10]", "soin" : 10} , "atkult" : {"nom" : "Appel des veilleurs [dégats : 7, poison : 8]" , "dégat" : 7 , "max" : 1 , "poison" : 8}}
+            gameState["inventaire"]["arme"] = {"id": "fléau des esprits", "atk" : {"nom" : "Siphon de rédemption [dégats : 9]" , "dégat" : 9}, "atkspé" : {"nom" : "Carillon d'absolution [soins : 10]", "soin" : 10} , "atkult" : {"nom" : "Appel des veilleurs [dégats : 9, poison : 8]" , "dégat" : 9 , "max" : 2 , "poison" : 8}}
         time.sleep(1)
         print("\nVous remarquez que des loups vous observent en haut de la colline.")
         time.sleep(1)
