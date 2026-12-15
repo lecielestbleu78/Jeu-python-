@@ -106,7 +106,7 @@ def menu() -> dict:
                                         
                                         {"nom" : "col du fémur",
                                          "dégat" : 6,
-                                         "affaiblissement" : 30}]},
+                                         "affaiblissement" : 9}]},
         
                         "les gobelins" : {"vie" : 100,
                                           "attaque" :
