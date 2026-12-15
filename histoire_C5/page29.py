@@ -18,6 +18,7 @@ def page29(gameState: dict) -> int :
     elif choix == "4":
         print("\nAvec votre couteau vous couper des jambons de dragon et les manger un par un, vous vous régalez et n'avez plus faim.")
         gameState["vie"]+=30
+        res = 30
     else :
         res=29
     masque = masque(gameState)
