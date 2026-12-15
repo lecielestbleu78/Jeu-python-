@@ -10,8 +10,8 @@ def page59(gameState: dict) -> int:     #vallée 5
     if choix == "1":
         res = 60
     elif choix == "2":
-        print("\nVous récupérez une dent et un fil pour faire un pendentif qui augmente votre force.")
-        gameState["inventaire"]["armure"] = {"id":"aura du tigre", "force" : 15, "agilité",17}
+        print("\nVous récupérez une dent et un fil pour faire une arme : Le Fléau des esprits.")
+        gameState["inventaire"]["arme"] = {"id": "fléau des esprits", "atk" : {"nom" : "Siphon de rédemption [dégats : 7]" , "dégat" : 7}, "atkspé" : {"nom" : "Carillon d'absolution [soins : 10]", "soin" : 10} , "atkult" : {"nom" : "Appel des veilleurs [dégats : 7, poison : 8]" , "dégat" : 7 , "max" : 1 , "poison" : 8}}
         time.sleep(1)
         print("\nVous remarquez que des loups vous observent en haut de la colline.")
         time.sleep(1)
