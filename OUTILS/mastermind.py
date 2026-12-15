@@ -4,10 +4,12 @@ def mastermind(tentative):
     
     
     #Pose des variables
-    liste  : list = [0,1,2,3,4,5,6,7,8,9]
+    liste  : list = []
     code : list = []
     bienplacé : int = 0
     danslecode : int = 0
+    print("\n-------------------------------------------------------------------------------------------------------------------------------\nQuand vous entrerez un code vous verrez \n X pour signaler que le chiffre n'est pas dans le code,\n ✓  pour signaler que le chiffre est au bon endroit dans le code et enfin,\n ⁓  pour signaler que le chiffre est dans le code mais au mauvais endroit\n-------------------------------------------------------------------------------------------------------------------------------")
+    
     
     
     
@@ -42,14 +44,27 @@ def mastermind(tentative):
             
             #Test de la tentative comparé au code à trouver
             étape : int = 0
+            listevalidité : list = []
             for chiffredutest in test:
                 if  int(chiffredutest) == codemodifié[étape]:
                     print("chiffre numéro",étape+1,"bien placé")
                     bienplacé+=1
+                    listevalidité.append("✓")
                 elif int(chiffredutest) in codemodifié:                   
                     print("chiffre numéro",étape+1,"dans le code mais mal placé")
+                    listevalidité.append("⁓")
+                else:
+                    listevalidité.append("X")
                 étape += 1
             print("\nVotre tentative était :",test)
+            liste.append(test)
+            liste.append(listevalidité)
+            print(liste)
+            for i in range (étapetentative):
+                print(str(i+1)+"e tentative :")
+                print(liste[2*i])
+                print(liste[(2*i)+1])
+
         res = False
         if bienplacé == 4:
             res = True

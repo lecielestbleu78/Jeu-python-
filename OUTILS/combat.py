@@ -39,9 +39,9 @@ def combat(gameState: dict, monstre: str) -> bool:
     
     #forcearmure 
     if "armure" in gameState["inventaire"]:
-        forcearmure = gameState["inventaire"]["armure"]["force"]
+        forcearmure = gameState["inventaire"]["armure"]["force"]+gameState["force"]
     else :
-        forcearmure = 0
+        forcearmure = gameState["force"]
     
         
     #agilité = agilité de l'armure + agilité du perso  
@@ -70,7 +70,7 @@ def combat(gameState: dict, monstre: str) -> bool:
         
         #POISONMONSTRE
         if "poison" in gameState["monstres"][monstre]["attaque"][i%len(gameState["monstres"][monstre]["attaque"])]:
-            poisonmonstre = gameState["monstres"][monstre]["attaque"][i%len(gameState["monstres"][monstre]["attaque"])]["poison"]
+            poisonjoueur= gameState["monstres"][monstre]["attaque"][i%len(gameState["monstres"][monstre]["attaque"])]["poison"]
             
             
         print(message)
