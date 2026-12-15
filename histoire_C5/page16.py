@@ -11,7 +11,7 @@ def page16(gameState: dict) -> int:     #chemin retour
     else:
         print("\nChoix invalide")
         res = 16
-    masque = masque(gameState)
-    if masque == 0:
+    etat_masque = masque(gameState)
+    if etat_masque == 0:
         res = -1
     return res

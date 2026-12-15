@@ -15,7 +15,7 @@ def page10(gameState: dict) -> int:     #extérieur 2
     print("\nAppuyez sur Entrée pour continuer...")
     input()
     res = 11
-    masque = masque(gameState)
-    if masque == 0:
+    etat_masque = masque(gameState)
+    if etat_masque == 0:
         res = -1
     return res

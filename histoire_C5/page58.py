@@ -26,7 +26,7 @@ def page58(gameState: dict) -> int:     #vallée 4
         res = 59
     else:
         res = 58
-    masque = masque(gameState)
-    if masque == 0:
+    etat_masque = masque(gameState)
+    if etat_masque == 0:
         res = -1
     return res

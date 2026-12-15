@@ -54,7 +54,7 @@ def page52(gameState: dict) -> int:     #vallée 2
         print("\nVous continuer à marcher le long de la rivière.")
         ascii_tigre()
         print("\nSubitement, un tigre du bengale se dresse devant vous :")
-    masque = masque(gameState)
-    if masque == 0:
+    etat_masque = masque(gameState)
+    if etat_masque == 0:
         res = -1
     return res
