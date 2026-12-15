@@ -15,6 +15,7 @@ def menu() -> dict:
         "familier": {},
         "maladie": {},
         "secret" : 0,
+        "coffre1" : 1,
         "monstres" : {"les orcs" :{"vie" : 100,
                               "attaque" :
                                         [{"nom" : "coup de boule",
