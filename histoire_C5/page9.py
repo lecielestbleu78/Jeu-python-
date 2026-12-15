@@ -12,7 +12,7 @@ def page9(gameState: dict) -> int:     #extérieur
     gameState["inventaire"]["masque"] = {"durabilité": 200}
     gameState["inventaire"]["montre"] = {"qualité": 1}
     if "arme" not in gameState["inventaire"]:
-            gameState["inventaire"]["arme"] = {"id": "canif", "atk" : {"nom" : "Coup bas [dégats : 5, affaiblissement : 3]" , "dégat" : 5, "affaiblissement" : 3}, "atkspé" : {"nom" : "Lame cachée [dégats : 5]", "dégat" : 5} , "atkult" : {"nom" : "Baiser d'acier [dégats : 10, poison : 2]" , "dégat" : 10 , "max" : 1 , "poison" : 2}}
+            gameState["inventaire"]["arme"] = {"id": "canif", "atk" : {"nom" : "Coup bas [dégats : 5]" , "dégat" : 5}, "atkspé" : {"nom" : "Lame cachée [dégats : 7]", "dégat" : 7} , "atkult" : {"nom" : "Baiser d'acier [dégats : 12]" , "dégat" : 12 , "max" : 1}}
     
     print("\nAppuyez sur Entrée pour continuer...")
     input()
