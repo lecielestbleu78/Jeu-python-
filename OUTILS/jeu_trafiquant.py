@@ -58,7 +58,7 @@ def jeu_trafiquant(gameState: dict):
         
         
 def roulette_russe(gameState: dict):
-    balles = [0, 0, 0, 0, 0, 1]
+    balles = [1, 0, 0, 0, 0, 0]
     random.shuffle(balles)
     resultat = 0
     phrase = ["Félicitations, à moi.", "Vous avez eu de la chance à mon tour.", "J'espère avoir autant de chance que vous.", "A moi de jouer.", "Place aux choses sérieuses.", "Je vais tenter ma chance.", "J'espère que la chance sera de mon côté.", "Je croise les doigts.", "J'espère que la balle ne sera pas pour moi.", "Je n'ai pas peur de mourir."]
