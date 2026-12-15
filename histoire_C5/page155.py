@@ -14,7 +14,7 @@ def page155(gameState: dict) -> int :
         while choix == "0":
             choix : str = input("> ").lower()
             if choix == "oui" or choix == "o":
-                gameState["inventaire"]["arme"] = {"id": "dague de l'ombre", "atk" : {"nom" : "Entaille des morts [dégats : 4, affaiblissement : 6]" , "dégat" : 4, "affaiblissement" : 6}, "atkspé" : {"nom" : "Pourfendeur clandestin [dégats : 7]", "dégat" : 7} , "atkult" : {"nom" : "Jugement d'Hadès [dégats : 14]" , "dégat" : 14 , "max" : 3}}
+                gameState["inventaire"]["arme"] = {"id": "dague de l'ombre", "atk" : {"nom" : "Entaille des morts [dégats : 4, affaiblissement : 6]" , "dégat" : 4, "affaiblissement" : 6}, "atkspé" : {"nom" : "Pourfendeur clandestin [dégats : 9]", "dégat" : 9} , "atkult" : {"nom" : "Jugement d'Hadès [dégats : 16]" , "dégat" : 16 , "max" : 2}}
                 print("\nArme changée.")
             elif choix == "non" or choix == "n":
                 print("\nArme non changée.")
@@ -38,7 +38,7 @@ def page155(gameState: dict) -> int :
         while choix == "0":
             choix : str = input("> ").lower()
             if choix == "oui" or choix == "o":
-                gameState["inventaire"]["arme"] = {"id": "arc ancien", "atk" : {"nom" : "Flèche ardente [dégats : 6]" , "dégat" : 6}, "atkspé" : {"nom" : "Oeil de Thésée [dégats : 6]", "dégat" : 6} , "atkult" : {"nom" : "Pluie des esprits [dégats : 10]" , "dégat" : 20 , "max" : 1 }}
+                gameState["inventaire"]["arme"] = {"id": "arc ancien", "atk" : {"nom" : "Flèche ardente [dégats : 8]" , "dégat" : 8}, "atkspé" : {"nom" : "Oeil de Thésée [dégats : 11]", "dégat" : 11} , "atkult" : {"nom" : "Pluie des esprits [dégats : 20]" , "dégat" : 20 , "max" : 1 }}
                 print("\nArme changée.")
             elif choix == "non" or choix == "n":
                 print("\nArme non changée.")
