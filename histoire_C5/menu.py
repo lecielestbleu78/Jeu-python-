@@ -17,22 +17,22 @@ def menu() -> dict:
         "maladie": {},
         "secret" : 0,
         "coffre1" : 1,
-        "monstres" : {"les orcs" :{"vie" : 100,
+        "monstres" : {"les orcs" :{"vie" : 110,
                               "attaque" :
                                         [{"nom" : "coup de boule",
                                           "dégat" : 10,
                                           "type" : "atk"},
                                          
                                         {"nom" : "charge" ,
-                                         "dégat" : 5,
+                                         "dégat" : 9,
                                          "type" : "atk",
                                          "affaiblissement" : True},
                                          
                                          {"nom" : "jet de pierre" ,
-                                         "dégat" : 5,
+                                         "dégat" : 6,
                                          "type" : "atk spé"}]},
                       
-                      "les elfes" : {"vie" : 100,
+                      "les elfes" : {"vie" : 90,
                               "attaque" :
                                         [{"nom" : "flèche en oreille d'orc",
                                           "dégat" : 10,
@@ -48,29 +48,29 @@ def menu() -> dict:
                                          "type" : "atk spé",
                                          "poison" : 3}]},
                       
-                      "le bouquetin" :{"vie" : 50,
+                      "le bouquetin" :{"vie" : 35,
                               "attaque" :
                                         [{"nom" : "charge",
-                                          "dégat" : 10,
+                                          "dégat" : 8,
                                           "type" : "atk"},
                                          
                                         {"nom" : "coup de corne" ,
                                          "dégat" : 5,
                                          "type" : "atk"}]},
                       
-                      "le dragon" :{"vie" : 300,
+                      "le dragon" :{"vie" : 900,
                               "attaque" :
                                         [{"nom" : "coup de patte",
-                                          "dégat" : 15,
+                                          "dégat" : 20,
                                           "type" : "atk"},
                                          
                                         {"nom" : "souffle de feu" ,
-                                         "dégat" : 10,
+                                         "dégat" : 40,
                                          "type" : "atk spé",
                                          "poison" : 4},
                                          
                                          {"nom" : "boule de feu" ,
-                                         "dégat" : 20,
+                                         "dégat" : 28,
                                          "type" : "atk spé",
                                           "poison" : 4},
                                          
@@ -93,10 +93,10 @@ def menu() -> dict:
                                           "type" : "atk spé",
                                           "poison" : 3}]},
                       
-                      "le squelette" :{"vie": 40,
+                      "le squelette" :{"vie": 70,
                                        "attaque" :
                                        [{"nom" : "flèche osseuse",
-                                         "dégat" : 15,
+                                         "dégat" : 7,
                                          "type" : "atk spé"},
                                         
                                         {"nom" : "coup d'os",
@@ -105,31 +105,31 @@ def menu() -> dict:
                                          "affaiblissement" : 2},
                                         
                                         {"nom" : "col du fémur",
-                                         "dégat" : 4,
+                                         "dégat" : 6,
                                          "affaiblissement" : 30}]},
         
                         "les gobelins" : {"vie" : 100,
                                           "attaque" :
                                           [{"nom" : "attaque de gobelin numéro 1",
-                                            "dégat" : 10},
+                                            "dégat" : 8},
                                            
                                            {"nom" : "attaque de gobelin numéro 2",
                                             "dégat" : 10},
                                            
                                            {"nom" : "attaque de gobelin numéro 3",
-                                            "dégat" : 10},
+                                            "dégat" : 7},
                                            
                                            {"nom" : "attaque de gobelin numéro 4",
-                                            "dégat" : 10},
+                                            "dégat" : 9},
                                            
                                            {"nom" : "attaque de gobelin numéro 5",
-                                            "dégat" : 10}]},
+                                            "dégat" : 4}]},
         
                         "le tigre" : { "vie" : 70,
                                        "attaque" :
-                                       [{"nom" : "griffure de tigre" , "dégat" : 20},
+                                       [{"nom" : "griffure de tigre" , "dégat" : 7},
                                         
-                                        {"nom" : "morsure", "dégat" : 15}]}}}
+                                        {"nom" : "morsure", "dégat" : 14}]}}}
                                             
     
     livre_dont_vous_etes_le_heros()
