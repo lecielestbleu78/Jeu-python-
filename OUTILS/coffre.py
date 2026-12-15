@@ -120,7 +120,7 @@ def coffre(gameState : dict):
                             
                             choix : str = input("> ").lower()
                             if choix == "oui" or choix == "o":
-                                gameState["inventaire"]["arme"] = {"id": "sabre d'Izanagi", "atk" : {"nom" : "Lune sanglante [dégats : 12, affaiblissement : 7]" , "dégat" : 12, "affaiblissement" : 7}, "atkspé" : {"nom" : "Sentence des morts [dégats : 9]", "dégat" : 9} , "atkult" : {"nom" : "Yomi no Kuni [dégats : 60]" , "dégat" : 60 , "max" : 1}}
+                                gameState["inventaire"]["arme"] = {"id": "sabre d'Izanagi", "atk" : {"nom" : "Lune sanglante [dégats : 12, affaiblissement : 7]" , "dégat" : 12, "affaiblissement" : 7}, "atkspé" : {"nom" : "Sentence des morts [dégats : 14]", "dégat" : 14} , "atkult" : {"nom" : "Yomi no Kuni [dégats : 60]" , "dégat" : 60 , "max" : 1}}
                                 print("\nArme changée.")
                             elif choix == "non" or choix == "n":
                                 print("\nArme non changée.")
