@@ -10,9 +10,9 @@ def page100(gameState: dict) -> int:
     print("\n1 - Ramasser l'épée rouillée      2 - Continuer votre chemin sans y prêter attention.")
     choix : str = input(">")
     if choix == "1" :
-        gameState["inventaire"]["arme"]= {"id" : "épée rouillée", "atk" : {"dégat" : 6,  "nom" : "fente éclair"} ,
-                                                                    "atkspé" : {"dégat" : 1, "nom" : "brise armure", "affaiblissement" : 6},
-                                                                    "atkult" : {"dégat" : 20, "nom" : "danse des lames", "max" : 1}}
+        gameState["inventaire"]["arme"]= {"id" : "épée rouillée", "atk" : {"dégat" : 7,  "nom" : "fente éclair [dégats : 7]"} ,
+                                                                    "atkspé" : {"dégat" : 9, "nom" : "brise armure [dégats : 9]"},
+                                                                    "atkult" : {"dégat" : 15, "nom" : "danse des lames [dégats : 15, poison : 4]", "max" : 1, "poison" : 3}}
         res = 107
     elif choix == "2":
         res = 107
