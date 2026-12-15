@@ -1,6 +1,7 @@
 # python3 moteur.py histoire_A12 dans TP_heros dans le powershell
 #cd C:\Users\lucas\OneDrive\
-
+import time
+from ASCII.intro import livre_dont_vous_etes_le_heros
 def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     print("=== CRÉATION DU PERSONNAGE ===")
@@ -131,5 +132,7 @@ def menu() -> dict:
                                         {"nom" : "morsure", "dégat" : 15}]}}}
                                             
     
+    livre_dont_vous_etes_le_heros()
     print(f"Bienvenue, {nom} ! Force : {gameState['force']}, Vie : {gameState['vie']}, Chance : {gameState['chance']}, Agilité : {gameState['agilité']}\n")
+
     return gameState
