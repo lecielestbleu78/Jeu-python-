@@ -20,6 +20,8 @@ def page29(gameState: dict) -> int :
         gameState["vie"]+=30
     else :
         res=29
-    masque(gameState)
+    masque = masque(gameState)
+    if masque == 0:
+        res = -1
     return res
     

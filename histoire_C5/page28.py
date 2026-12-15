@@ -7,5 +7,7 @@ def page28(gameState: dict) -> int:
     print("\nUne légère lueur vous permet alors de comprendre que vous êtes revenu à votre point de départ")
     time.sleep(2)
     res = 23
-    masque(gameState)
+    masque = masque(gameState)
+    if masque == 0:
+        res = -1
     return res

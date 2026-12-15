@@ -16,5 +16,7 @@ def page55(gameState: dict) -> int:     #vallée 2
         print("\nLe tigre était trop fort pour vous, vous avez échoué.")
         time.sleep(1)
         res = -1
-    masque(gameState)
+    masque = masque(gameState)
+    if masque == 0:
+        res = -1
     return res

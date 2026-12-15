@@ -14,5 +14,7 @@ def page60(gameState: dict) -> int:     #chemin retour
         res = 12
     else:
         res = 60
-    masque(gameState)
+    masque = masque(gameState)
+    if masque == 0:
+        res = -1
     return res
