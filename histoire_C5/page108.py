@@ -1,4 +1,4 @@
-from ASCII.victory import victory_animee()
+from ASCII.victory import victory_animee
 import time
 def page108(gameState: dict) -> int:     
     res: int = -2
