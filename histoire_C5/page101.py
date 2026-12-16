@@ -1,8 +1,11 @@
 from OUTILS.masque import masque
 from OUTILS.combat import combat
+from OUTILS.orc import orc_anime
 import time
 def page101(gameState: dict) -> int:     
     res: int = -2
+    time.sleep(1)
+    orc_anime()
     time.sleep(1)
     print("\nDes orcs qui habitaient dans le camp vous remarquent et semblent s'énerver.")
     print("\nVous pouvez   1 - essayer de parlementer      2 - les affronter")
