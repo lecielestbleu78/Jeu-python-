@@ -1,6 +1,8 @@
 import time
 from OUTILS.text_prog import texte_asc
 from OUTILS.qte import qte
+from ASCII.victory import victory_animee
+from OUTILS.combat import combat
 def page156(gameState: dict) -> int :
     res: int = -2
     time.sleep(1)
@@ -48,6 +50,7 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
                 time.sleep(2)
                 print("\nVous l'ouvrez et un monde magique se présente en face de vous.")
                 time.sleep(2)
+                victory_animee()
                 res = 0
             elif choix == "2":
                 print("\nLa statue lève les bras et dis soudain:")
@@ -64,6 +67,7 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
                 time.sleep(2)
                 print("\nLa statue vous téléporte dans une magnifique forêt où l'air est respirable.")
                 time.sleep(2)
+                victory_animee()
                 res = 0
             
         else:
@@ -87,6 +91,8 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
             print("\nElle cachait une immense forêt préservée de l'enfer")
             time.sleep(2)
             print("\nVous décidez de rentrer à la cité pour ramner tous les habitants.")
+            time.sleep(2)
+            victory_animee()
             res = 0
         else:
             print("\nVous échouez, mais l'ordinateur vous donne une seconde chance.")
@@ -100,6 +106,7 @@ Enfin, le cinquième déclarait que le butin reposait en trois ou en cinq et que
                     time.sleep(2)
                     print("\nVous décidez de rentrer à la cité pour ramener tous les habitants.")
                     time.sleep(2)
+                    victory_animee()
                     res = 0
                 else:
                     res = -1
