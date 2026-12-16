@@ -419,7 +419,7 @@ def orc_anime(duration: float = 5.0, fps: int = 24) -> None:
         pad_len = 0
     pad: str = " " * pad_len
 
-    titre: str = "Le livre dont vous etes le heros — L'Orc"
+    titre: str = "L'Orc"
     title_offset: int = (term_cols - len(titre)) // 2
     if title_offset < 0:
         title_offset = 0
