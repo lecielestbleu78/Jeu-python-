@@ -114,7 +114,3 @@ def afficher_carte() -> None:
     ]
     for element in legende:
         print("\033[48;5;" + str(palette[element[0]]) + "m  \033[0m " + element[1])
-
-
-# Appel de la fonction
-afficher_carte()
