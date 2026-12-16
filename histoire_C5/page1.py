@@ -1,10 +1,11 @@
 import time
 from OUTILS.combat import combat
-#TESTTT 
+from ASCII.cite_souterraine import cite_souterraine
 def page1(gameState: dict) -> int:
     res: int = -2                     # page start
     print("\nVous vivez dans la cité souterraine dans laquelle vous êtes né.")
-    time.sleep(1)
+    time.sleep(2)
+    cite_souterraine(graine=7, images=20, pause=0.06, afficher=True)
     print("\nPersonne ne sait ce qu'il se passe dehors si ce n'est que l'air y est irrespirable")
     time.sleep(1)
     print("\nDes rumeurs racontent que de la vie subsiste à la surface . . .")
