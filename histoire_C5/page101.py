@@ -1,6 +1,6 @@
 from OUTILS.masque import masque
 from OUTILS.combat import combat
-from OUTILS.orc import orc_anime
+from ASCII.orc import orc_anime
 import time
 def page101(gameState: dict) -> int:     
     res: int = -2
