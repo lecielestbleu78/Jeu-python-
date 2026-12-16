@@ -4,6 +4,7 @@ from OUTILS.jeux_carte import partie_des, pierre_feuille_ciseaux, pile_face
 
 
 def coffre(gameState : dict):
+    #fonction de dialogue principalement entre nous et qqn d autre avec questions et indices
     indices_texte = (
         "Je brille dans la nuit.",
         "Mes racines plongent profondément dans la terre.",
@@ -111,6 +112,7 @@ def coffre(gameState : dict):
                     print("\n[Vous] : Une carte ?")
                     time.sleep(1)
                     points : int = carte()
+                    #appel de la fonction carte (pour map) qui compte le nombre de victoires sur 3 face a l ordi
                     if points >= 2:
                         print("\n[Prêtresse] : Vous avez vaincu mes épreuves, en guise de récompense je vous offre le sabre d'Izanagi.")
                         time.sleep(2)
@@ -165,6 +167,7 @@ def carte():
         choix : str = input(">")
     if choix == "1":
         points : int = mini_carte()
+        #appel de la fonction pour toujours le nombre de points
         return points
     else:
         print("\nVous décidez de ne pas y aller et de continuer votre aventure.")
@@ -173,6 +176,7 @@ def carte():
 
 
 def afficher_carte(carte, position_joueur, jeux, deplacements, jeux_fait):
+    #fonction pour afficher la carte parce flem de reecrire ca plusieurs fois
     print("\n" * 7)
     for y in range(len(carte)):
         for x in range(len(carte[y])):
@@ -186,6 +190,7 @@ def afficher_carte(carte, position_joueur, jeux, deplacements, jeux_fait):
 
 
 def mini_carte():
+    #fonction de la carte et des minis jeux
     # Carte du jeu (28 colonnes x 16 lignes)
     # Légende :
     # # : Mur d'enceinte
