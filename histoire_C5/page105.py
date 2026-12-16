@@ -5,7 +5,7 @@ def page105(gameState: dict) -> int:
     
     print("\nLa grotte enfin à vous, vous décidez d'entamer votre retour à votre cité")
     time.sleep(1)
-    print("\nVous arrivez là-bas en héro et sauvez votre peuple (pour l'instant...)")
+    print("\nVous arrivez là-bas en héros et sauvez votre peuple (pour l'instant...)")
     res=0
     etat_masque = masque(gameState)
     if etat_masque == 0:
