@@ -2,7 +2,7 @@ from ASCII.victory import victory_animee
 import time
 def page108(gameState: dict) -> int:     
     res: int = -2
-    print("\nMaintenant accompagné de votre fidèle camarade, vous entamez le retour.")
+    print("\nMaintenant assuré de la sureté de la grotte, vous entamez le retour.")
     time.sleep(2)
     print("\nVotre arrivée dans la cité est digne du sacrement du roi actuel.")
     time.sleep(1)
