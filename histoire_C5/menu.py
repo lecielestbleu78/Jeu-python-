@@ -2,10 +2,11 @@
 #cd C:\Users\lucas\OneDrive\
 import time
 from ASCII.intro import livre_dont_vous_etes_le_heros
+from OUTILS.nom import demander_nom
 def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     print("=== CRÉATION DU PERSONNAGE ===")
-    nom: str = input("Quel est votre nom ? ")
+    nom: str = demander_nom()
     gameState: dict = {
         "nom": nom,
         "force": 1,
