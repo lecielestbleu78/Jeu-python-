@@ -1,7 +1,7 @@
 import random
 import time
 
-
+#ca c est tous les mini jeux que l on peut faire dans la carte et aussi je veux pas d égalité donc on peut soit gagner soit perdre
 def pierre_feuille_ciseaux():
     choix_valides : tuple = ("pierre", "feuille", "ciseaux")
     regles : dict = {
