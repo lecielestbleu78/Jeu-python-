@@ -1,6 +1,8 @@
 import time
+from ASCII.victoire_def import victoire_amere_anime
 def page1000(gameState: dict) -> int :
     res: int = -2
+    victoire_amere_anime()
     print("\nQuelque chose vous interpelle chez le nouvel aventurier.")
     time.sleep(2)
     print("\nIl vous ressemble étrangement.")
