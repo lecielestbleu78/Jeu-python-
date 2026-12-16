@@ -1,7 +1,7 @@
 import random
 import time
 def jeu_trafiquant(gameState: dict):
-
+#dialogue avec le trafiquant 
     print("\nCelui-ci se présente comme un trafiquant d'esclaves.")
     time.sleep(1)
     print("\n1 - Lui parler    2 - L'ignorer")
@@ -58,6 +58,7 @@ def jeu_trafiquant(gameState: dict):
         
         
 def roulette_russe(gameState: dict):
+    #jeu de roulette russe avec des phrases choisi au hasard pour certain dialogues
     balles = [1, 0, 0, 0, 0, 0]
     random.shuffle(balles)
     resultat = 0
